@@ -1,0 +1,22 @@
+{
+  "job_id": "job-bc49c46e6be4",
+  "paper_id": "paper-bdfaa68d8984",
+  "title": "Attention Is All You Need",
+  "duration_s": 30,
+  "model_name": "qwen3:0.6b",
+  "status": "failed",
+  "review_status": "failed",
+  "page_count": 15,
+  "supported_claims_count": 0,
+  "rejected_claims_count": 0,
+  "stage_timings": [
+    {
+      "stage": "extracting",
+      "duration_ms": 0
+    }
+  ],
+  "total_duration_ms": 19281,
+  "peak_memory_mb": 2.185,
+  "warnings": [],
+  "error": "Model output failed ResearchAnalysis validation: 8 validation errors for ResearchAnalysis\ntitle\n  Field required [type=missing, input_value={'main_question': 'Xcepti... 'input_type': 'dict'}]}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.11/v/missing\nmotivation\n  Field required [type=missing, input_value={'main_question': 'Xcepti... 'input_type': 'dict'}]}, inp"
+}

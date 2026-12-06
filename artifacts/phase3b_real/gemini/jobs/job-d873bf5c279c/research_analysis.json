@@ -1,0 +1,12 @@
+{
+  "title": "Attention Is All You Need",
+  "main_question": "Can sequence transduction models perform state-of-the-art machine translation relying entirely on attention mechanisms without recurrence or convolutions?",
+  "motivation": "Recurrent neural networks factor computation along symbol positions, creating an inherently sequential nature that precludes parallelization within training examples and becomes critical at longer sequence lengths.",
+  "existing_limitation": "Sequential generation of hidden states limits batching and parallelization, while convolutional architectures require a growing number of operations to relate signals from distant positions.",
+  "proposed_method": "The Transformer architecture, which dispenses with recurrence and convolutions entirely and relies solely on self-attention and multi-head attention mechanisms.",
+  "core_mechanism": "Scaled Dot-Product Attention scaled by 1/sqrt(dk) combined with Multi-Head Attention that projects queries, keys, and values into h parallel representation subspaces.",
+  "key_contribution": "Demonstrated that an attention-only model achieves superior translation quality while being significantly faster to train and more parallelizable than recurrent or convolutional models.",
+  "main_result": "Achieved 28.4 BLEU on English-to-German and 41.8 BLEU on English-to-French translation tasks, establishing a new state-of-the-art while training at a fraction of previous computational costs.",
+  "limitations": "Self-attention reduces effective resolution due to averaging attention-weighted positions, requiring multi-head attention to counteract the effect.",
+  "domain_category": "transformer_attention"
+}

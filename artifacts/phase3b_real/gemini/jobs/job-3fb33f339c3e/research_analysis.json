@@ -1,0 +1,12 @@
+{
+  "title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness",
+  "main_question": "How can self-attention in Transformer models be computed faster and with lower memory overhead for long sequence lengths without sacrificing exactness?",
+  "motivation": "Standard self-attention mechanisms have quadratic time and memory complexity in sequence length, leading to memory bottlenecks and slow wall-clock speeds on GPUs due to extensive memory reads and writes.",
+  "existing_limitation": "Existing approximate attention algorithms trade off model quality for lower computational complexity but often fail to deliver real wall-clock speedups due to high IO access overhead between slow GPU HBM and fast SRAM.",
+  "proposed_method": "FlashAttention, an IO-aware exact attention algorithm that employs tiling and recomputation to manage block-level matrix computations in GPU SRAM without materializing the full intermediate attention matrix in HBM.",
+  "core_mechanism": "Tiling partitions input sequence blocks to perform fused attention operations directly inside fast on-chip SRAM, while recomputation during the backward pass avoids saving intermediate N x N attention matrices in slow HBM.",
+  "key_contribution": "Designing an exact attention mechanism optimized for GPU memory hierarchies (IO-awareness) that yields faster end-to-end wall-clock training times and enables processing of significantly longer sequences.",
+  "main_result": "Achieved up to 3x training speedup on GPT-2 and enabled Transformers to process context lengths up to 64K, obtaining non-trivial results on long-sequence benchmarks like Path-X and Path-256.",
+  "limitations": "Writing IO-aware implementations requires custom low-level CUDA kernels for each variant, which entails significant engineering effort and lacks portability across different high-level frameworks or hardware architectures.",
+  "domain_category": "transformer_attention"
+}

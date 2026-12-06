@@ -1,0 +1,36 @@
+{
+  "job_id": "job-d873bf5c279c",
+  "paper_id": "paper-bdfaa68d8984",
+  "title": "Attention Is All You Need",
+  "duration_s": 30,
+  "provider_name": "gemini",
+  "model_name": "gemini-3.5-flash",
+  "status": "failed",
+  "review_status": "verification_failed",
+  "page_count": 15,
+  "supported_claims_count": 0,
+  "rejected_claims_count": 2,
+  "stage_timings": [
+    {
+      "stage": "extracting",
+      "duration_ms": 0
+    },
+    {
+      "stage": "analyzing",
+      "duration_ms": 14047
+    },
+    {
+      "stage": "verifying_evidence",
+      "duration_ms": 15
+    }
+  ],
+  "total_duration_ms": 55656,
+  "peak_memory_mb": 2.391,
+  "ai_requests": 3,
+  "input_tokens": 5588,
+  "output_tokens": 3715,
+  "cache_hit": false,
+  "warnings": [],
+  "error_code": "malformed_model_output",
+  "error": "Model output did not match ScriptAndStoryboard after 2 attempts. Missing or invalid fields: storyboard.scenes.3, storyboard.scenes.4."
+}

@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "paper_id": "synthetic-schema-example",
+  "title": "Valid hierarchical scene example",
+  "subtitle": "Documentation fixture only",
+  "duration_ms": 4000,
+  "language": "en",
+  "fixture_label": "Synthetic schema example",
+  "claims": [],
+  "scenes": [{
+    "id": "scene-1",
+    "start_ms": 0,
+    "end_ms": 4000,
+    "transition": "fade",
+    "narration": "A parameterized network is clipped inside a transformed group.",
+    "claim_ids": [],
+    "objects": [
+      {"id":"frame","type":"group","x":0.5,"y":0.5,"width":0.8,"height":0.6,"color":"#61E4D2","clip":true},
+      {"id":"network","type":"component","parent_id":"frame","x":0.5,"y":0.5,"width":0.9,"height":0.8,"component":"neuralNetwork","params":{"layers":[2,4,2],"labels":["Input","Hidden","Output"]}}
+    ],
+    "tracks": [{"target":"network","property":"draw_progress","easing":"easeInOut","keys":[{"t_ms":0,"value":0},{"t_ms":4000,"value":1}]}]
+  }],
+  "captions": [{"start_ms":0,"end_ms":4000,"text":"Validated data controls every visible operation."}]
+}

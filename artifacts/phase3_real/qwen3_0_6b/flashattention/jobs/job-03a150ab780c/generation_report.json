@@ -1,0 +1,22 @@
+{
+  "job_id": "job-03a150ab780c",
+  "paper_id": "paper-ca7f9fda10b9",
+  "title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness",
+  "duration_s": 30,
+  "model_name": "qwen3:0.6b",
+  "status": "failed",
+  "review_status": "failed",
+  "page_count": 34,
+  "supported_claims_count": 0,
+  "rejected_claims_count": 0,
+  "stage_timings": [
+    {
+      "stage": "extracting",
+      "duration_ms": 0
+    }
+  ],
+  "total_duration_ms": 14890,
+  "peak_memory_mb": 2.186,
+  "warnings": [],
+  "error": "Model output failed ResearchAnalysis validation: 6 validation errors for ResearchAnalysis\ntitle\n  Field required [type=missing, input_value={'main_question': 'Speedu...n A'}, input_type=dict\"}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.11/v/missing\nproposed_method\n  Field required [type=missing, input_value={'main_question': 'Speedu...n A'}, input_type=dict\"}"
+}

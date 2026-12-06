@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "paper_id": "intentionally-invalid",
+  "title": "This file documents rejected input",
+  "subtitle": "Do not load as a reel",
+  "duration_ms": 4000,
+  "language": "en",
+  "fixture_label": "Invalid security example",
+  "claims": [],
+  "scenes": [{
+    "id": "bad-scene",
+    "start_ms": 0,
+    "end_ms": 4000,
+    "narration": "This scene contains a cycle, external URL, unsupported component and excessive camera zoom.",
+    "claim_ids": [],
+    "objects": [
+      {"id":"group-a","type":"group","parent_id":"group-b","x":0.5,"y":0.5,"width":0.8,"height":0.8,"color":"#61E4D2"},
+      {"id":"group-b","type":"group","parent_id":"group-a","x":0.5,"y":0.5,"width":0.8,"height":0.8,"color":"#61E4D2"},
+      {"id":"bad-component","type":"component","x":0.5,"y":0.5,"width":0.7,"height":0.5,"component":"executeRemoteCode","params":{"asset":"https://example.invalid/payload"}}
+    ],
+    "tracks": [{"target":"@camera","property":"camera_zoom","keys":[{"t_ms":0,"value":1},{"t_ms":4000,"value":99}]}]
+  }],
+  "captions": [{"start_ms":0,"end_ms":4000,"text":"The validator must reject this entire file."}]
+}

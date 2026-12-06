@@ -1,0 +1,55 @@
+{
+  "claims": [
+    {
+      "id": "claim_1",
+      "text": "FlashAttention achieves a 15% end-to-end wall-clock speedup on BERT-large with sequence length 512 compared to the MLPerf 1.1 training speed record.",
+      "page": 1,
+      "section": "Abstract",
+      "quote": "15% end-to-end wall-clock speedup on BERT-large (seq. length 512) compared to the MLPerf 1.1 training speed record",
+      "status": "verified",
+      "confidence": 0.99,
+      "verification_note": "Exact quote matched on page 1."
+    },
+    {
+      "id": "claim_2",
+      "text": "FlashAttention enables Transformers to achieve performance above chance on Path-X (61.4% accuracy) and Path-256 (63.1% accuracy).",
+      "page": 1,
+      "section": "Abstract",
+      "quote": "the ﬁrst Transformers to achieve better-than-chance performance on the Path-X challenge (seq. length 16K, 61.4% accuracy) and Path-256 (seq. length 64K, 63.1% accuracy)",
+      "status": "verified",
+      "confidence": 0.99,
+      "verification_note": "Exact quote matched on page 1."
+    },
+    {
+      "id": "claim_3",
+      "text": "FlashAttention avoids reading and writing the N x N attention matrix to HBM, yielding a 7.6x speedup on GPT-2 attention computation over PyTorch.",
+      "page": 2,
+      "section": "Figure 1",
+      "quote": "FlashAttention does not read and write the large𝑁 𝑁 attention matrix to HBM, resulting in an 7.6 speedup on the attention computation.",
+      "status": "verified",
+      "confidence": 0.98,
+      "verification_note": "Exact quote matched on page 2."
+    },
+    {
+      "id": "claim_4",
+      "text": "Standard attention implementation requires a total of Θ(Nd + N^2) global memory accesses.",
+      "page": 23,
+      "section": "Proof of Theorem 2",
+      "quote": "Overall, standard attention implementation requiresΘ¹𝑁𝑑 ¸𝑁2ºglobal memory accesses.",
+      "status": "verified",
+      "confidence": 0.99,
+      "verification_note": "Exact quote matched on page 23."
+    },
+    {
+      "id": "claim_5",
+      "text": "On an RTX 3090 GPU, FlashAttention achieves speedups between 2.5x and 4.5x over standard PyTorch attention.",
+      "page": 29,
+      "section": "E.5 Speedup On Diﬀerent Hardware and Conﬁgurations",
+      "quote": "We observe slightly higher speedups on the RTX 3090 (between 2.5-4.5 ), since the memory bandwidth on an RTX 3090 is lower than on an A100",
+      "status": "verified",
+      "confidence": 0.98,
+      "verification_note": "Exact quote matched on page 29."
+    }
+  ],
+  "rejected_count": 0
+}

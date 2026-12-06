@@ -1,0 +1,28 @@
+{
+  "job_id": "job-9ae551734650",
+  "paper_id": "paper-ca7f9fda10b9",
+  "title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness",
+  "duration_s": 30,
+  "provider_name": "gemini",
+  "model_name": "gemini-3.5-flash",
+  "status": "failed",
+  "review_status": "failed",
+  "page_count": 34,
+  "supported_claims_count": 0,
+  "rejected_claims_count": 0,
+  "stage_timings": [
+    {
+      "stage": "extracting",
+      "duration_ms": 0
+    }
+  ],
+  "total_duration_ms": 0,
+  "peak_memory_mb": 0.031,
+  "ai_requests": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "cache_hit": false,
+  "warnings": [],
+  "error_code": "client_quota_exceeded",
+  "error": "Per-client daily cloud limit reached (7/8). Use local mode, view cached reels, or retry tomorrow."
+}

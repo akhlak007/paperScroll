@@ -1,0 +1,48 @@
+{
+  "job_id": "job-b08d220f60a8",
+  "paper_id": "paper-e9a0d3128767",
+  "title": "LORA: LOW-RANK ADAPTATION OF LARGE LANGUAGE MODELS",
+  "duration_s": 30,
+  "provider_name": "gemini",
+  "model_name": "gemini-3.5-flash",
+  "status": "completed",
+  "review_status": "ai_generated_reviewed",
+  "page_count": 26,
+  "supported_claims_count": 3,
+  "rejected_claims_count": 1,
+  "stage_timings": [
+    {
+      "stage": "extracting",
+      "duration_ms": 0
+    },
+    {
+      "stage": "analyzing",
+      "duration_ms": 9531
+    },
+    {
+      "stage": "verifying_evidence",
+      "duration_ms": 219
+    },
+    {
+      "stage": "composing_storyboard",
+      "duration_ms": 6797
+    },
+    {
+      "stage": "compiling_animation",
+      "duration_ms": 547
+    },
+    {
+      "stage": "validating",
+      "duration_ms": 47
+    }
+  ],
+  "total_duration_ms": 17141,
+  "peak_memory_mb": 1.819,
+  "ai_requests": 2,
+  "input_tokens": 7407,
+  "output_tokens": 2531,
+  "cache_hit": false,
+  "warnings": [],
+  "error_code": null,
+  "error": null
+}

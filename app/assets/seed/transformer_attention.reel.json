@@ -1,0 +1,20 @@
+{
+  "schema_version":1,"paper_id":"synthetic-transformer-attention","title":"How Attention Connects Tokens","subtitle":"Synthetic transformer explainer — no paper, authors, citations, or measured results.","duration_ms":24000,"language":"en","fixture_label":"Synthetic demo 4 of 5","claims":[],
+  "scenes":[
+    {"id":"tokens","start_ms":0,"end_ms":8000,"transition":"slideUp","narration":"A sentence becomes a sequence of tokens with distinct positions.","claim_ids":[],"objects":[
+      {"id":"tokenGroup","type":"group","x":0.5,"y":0.48,"width":0.88,"height":0.48,"color":"#61E4D2","clip":true,"corner_radius":0.03},
+      {"id":"tokenFlow","type":"component","parent_id":"tokenGroup","x":0.5,"y":0.5,"width":0.92,"height":0.78,"component":"algorithmSteps","params":{"labels":["PAPER","BECOMES","TOKEN","VECTORS"]}},
+      {"id":"tokenLabel","type":"text","x":0.5,"y":0.14,"text":"STEP 1 · TOKENIZE","font_size":0.046,"max_width":0.8,"color":"#FFFFFF"}
+    ],"tracks":[{"target":"tokenFlow","property":"draw_progress","easing":"easeInOut","keys":[{"t_ms":0,"value":0},{"t_ms":7000,"value":1},{"t_ms":8000,"value":1}]}]},
+    {"id":"attention","start_ms":8000,"end_ms":16000,"transition":"fade","narration":"Attention assigns stronger visual links between tokens that matter to one another.","claim_ids":[],"objects":[
+      {"id":"attentionMap","type":"component","x":0.5,"y":0.49,"width":0.92,"height":0.58,"component":"transformerAttention","params":{"tokens":["THE","MODEL","LINKS","KEY","IDEAS"],"labels":["Query","Key","Value"]}},
+      {"id":"attentionLabel","type":"text","x":0.5,"y":0.14,"text":"STEP 2 · RELATE","font_size":0.046,"max_width":0.8,"color":"#FFFFFF"}
+    ],"tracks":[{"target":"attentionMap","property":"draw_progress","easing":"linear","keys":[{"t_ms":8000,"value":0},{"t_ms":15500,"value":1},{"t_ms":16000,"value":1}]},{"target":"@camera","property":"camera_zoom","easing":"easeInOut","keys":[{"t_ms":8000,"value":1},{"t_ms":12000,"value":1.15},{"t_ms":16000,"value":1}]}]},
+    {"id":"context","start_ms":16000,"end_ms":24000,"transition":"zoom","narration":"The weighted relationships combine into a context-aware representation for the next stage.","claim_ids":[],"objects":[
+      {"id":"contextFlow","type":"component","x":0.5,"y":0.48,"width":0.76,"height":0.55,"component":"dataFlow","params":{"nodes":["Tokens","Queries","Keys","Weights","Context","Output"]}},
+      {"id":"contextLabel","type":"text","x":0.5,"y":0.14,"text":"STEP 3 · COMBINE","font_size":0.046,"max_width":0.8,"color":"#FFFFFF"},
+      {"id":"contextValue","type":"numericText","x":0.5,"y":0.82,"value":0,"precision":0,"prefix":"CONTEXT  ","suffix":"%","font_size":0.034,"max_width":0.7,"color":"#61E4D2"}
+    ],"tracks":[{"target":"contextFlow","property":"draw_progress","easing":"linear","keys":[{"t_ms":16000,"value":0},{"t_ms":24000,"value":1}]},{"target":"contextValue","property":"value","easing":"easeOut","keys":[{"t_ms":16000,"value":0},{"t_ms":24000,"value":100}]}]}
+  ],
+  "captions":[{"start_ms":0,"end_ms":8000,"text":"First, text is represented as an ordered token sequence."},{"start_ms":8000,"end_ms":16000,"text":"Attention draws weighted relationships between tokens."},{"start_ms":16000,"end_ms":24000,"text":"Those relationships combine into a context-aware representation."}]
+}

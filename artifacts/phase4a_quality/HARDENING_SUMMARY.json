@@ -1,0 +1,20 @@
+{
+  "model": "gemini-3.5-flash",
+  "pipeline_version": "4a.1",
+  "storyboard_schema_version": "storyboard.2",
+  "animation_schema_version": "reel.v1",
+  "verification_policy_version": "scientific.2",
+  "reused_phase3b_analysis_and_evidence": true,
+  "results": [
+    {
+      "paper": "attention",
+      "status": "verification_failed",
+      "error_code": "provider_http_error",
+      "error": "Gemini API returned HTTP 503.",
+      "ai_requests": 1,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "duration_ms": 5391
+    }
+  ]
+}

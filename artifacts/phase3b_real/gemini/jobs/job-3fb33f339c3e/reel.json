@@ -1,0 +1,715 @@
+{
+  "schema_version": 1,
+  "paper_id": "paper-ca7f9fda10b9",
+  "title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness",
+  "subtitle": "Transformer Attention Mechanics",
+  "duration_ms": 30000,
+  "language": "en",
+  "fixture_label": "AI Generated \u00b7 Reviewed",
+  "claims": [
+    {
+      "id": "claim_1",
+      "text": "FlashAttention achieves a 15% end-to-end wall-clock speedup on BERT-large with sequence length 512 compared to the MLPerf 1.1 training speed record.",
+      "page": 1,
+      "section": "Abstract",
+      "quote": "15% end-to-end wall-clock speedup on BERT-large (seq. length 512) compared to the MLPerf 1.1 training speed record"
+    },
+    {
+      "id": "claim_2",
+      "text": "FlashAttention enables Transformers to achieve performance above chance on Path-X (61.4% accuracy) and Path-256 (63.1% accuracy).",
+      "page": 1,
+      "section": "Abstract",
+      "quote": "the \ufb01rst Transformers to achieve better-than-chance performance on the Path-X challenge (seq. length 16K, 61.4% accuracy) and Path-256 (seq. length 64K, 63.1% accuracy)"
+    },
+    {
+      "id": "claim_3",
+      "text": "FlashAttention avoids reading and writing the N x N attention matrix to HBM, yielding a 7.6x speedup on GPT-2 attention computation over PyTorch.",
+      "page": 2,
+      "section": "Figure 1",
+      "quote": "FlashAttention does not read and write the large\ud835\udc41 \ud835\udc41 attention matrix to HBM, resulting in an 7.6 speedup on the attention computation."
+    },
+    {
+      "id": "claim_4",
+      "text": "Standard attention implementation requires a total of \u0398(Nd + N^2) global memory accesses.",
+      "page": 23,
+      "section": "Proof of Theorem 2",
+      "quote": "Overall, standard attention implementation requires\u0398\u00b9\ud835\udc41\ud835\udc51 \u00b8\ud835\udc412\u00baglobal memory accesses."
+    },
+    {
+      "id": "claim_5",
+      "text": "On an RTX 3090 GPU, FlashAttention achieves speedups between 2.5x and 4.5x over standard PyTorch attention.",
+      "page": 29,
+      "section": "E.5 Speedup On Di\ufb00erent Hardware and Con\ufb01gurations",
+      "quote": "We observe slightly higher speedups on the RTX 3090 (between 2.5-4.5 ), since the memory bandwidth on an RTX 3090 is lower than on an A100"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "start_ms": 0,
+      "end_ms": 4500,
+      "narration": "Standard Transformer attention slows down on long sequences due to slow GPU memory access.",
+      "transition": "fade",
+      "claim_ids": [
+        "claim_4"
+      ],
+      "objects": [
+        {
+          "id": "scene_1_group",
+          "type": "group",
+          "x": 0.06,
+          "y": 0.22,
+          "width": 0.88,
+          "height": 0.68,
+          "color": "#132029",
+          "layer": 0,
+          "clip": true
+        },
+        {
+          "id": "scene_1_panel",
+          "type": "rect",
+          "parent_id": "scene_1_group",
+          "x": 0.0,
+          "y": 0.0,
+          "width": 1.0,
+          "height": 1.0,
+          "corner_radius": 0.035,
+          "color": "#132029",
+          "opacity": 0.92,
+          "layer": 1
+        },
+        {
+          "id": "scene_1_tag",
+          "type": "text",
+          "parent_id": "scene_1_group",
+          "x": 0.06,
+          "y": 0.07,
+          "text": "HOOK",
+          "font_size": 0.026,
+          "max_width": 0.45,
+          "color": "#FF4D4D",
+          "layer": 3
+        },
+        {
+          "id": "scene_1_title",
+          "type": "text",
+          "parent_id": "scene_1_group",
+          "x": 0.06,
+          "y": 0.14,
+          "text": "Attention Scaling Bottleneck",
+          "font_size": 0.042,
+          "max_width": 0.88,
+          "color": "#F5F7F8",
+          "layer": 3
+        },
+        {
+          "id": "scene_1_comp",
+          "type": "component",
+          "parent_id": "scene_1_group",
+          "x": 0.06,
+          "y": 0.24,
+          "width": 0.88,
+          "height": 0.62,
+          "color": "#FF4D4D",
+          "component": "transformerAttention",
+          "params": {
+            "tokens": [
+              "INPUT",
+              "ATTEND",
+              "CONTEXT",
+              "OUT"
+            ]
+          },
+          "layer": 2
+        },
+        {
+          "id": "scene_1_foot",
+          "type": "text",
+          "parent_id": "scene_1_group",
+          "x": 0.06,
+          "y": 0.91,
+          "text": "Evidence: claim_4",
+          "font_size": 0.024,
+          "max_width": 0.88,
+          "color": "#94A3B8",
+          "layer": 3
+        }
+      ],
+      "tracks": [
+        {
+          "target": "scene_1_comp",
+          "property": "highlight",
+          "easing": "easeInOut",
+          "keys": [
+            {
+              "t_ms": 0,
+              "value": 0.15
+            },
+            {
+              "t_ms": 2250,
+              "value": 0.95
+            },
+            {
+              "t_ms": 4500,
+              "value": 0.45
+            }
+          ]
+        },
+        {
+          "target": "scene_1_group",
+          "property": "opacity",
+          "easing": "easeOut",
+          "keys": [
+            {
+              "t_ms": 0,
+              "value": 0.75
+            },
+            {
+              "t_ms": 350,
+              "value": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scene_2",
+      "start_ms": 4500,
+      "end_ms": 10500,
+      "narration": "Standard attention repeatedly writes and reads large N-by-N intermediate matrices to HBM memory.",
+      "transition": "fade",
+      "claim_ids": [
+        "claim_3",
+        "claim_4"
+      ],
+      "objects": [
+        {
+          "id": "scene_2_group",
+          "type": "group",
+          "x": 0.06,
+          "y": 0.22,
+          "width": 0.88,
+          "height": 0.68,
+          "color": "#132029",
+          "layer": 0,
+          "clip": true
+        },
+        {
+          "id": "scene_2_panel",
+          "type": "rect",
+          "parent_id": "scene_2_group",
+          "x": 0.0,
+          "y": 0.0,
+          "width": 1.0,
+          "height": 1.0,
+          "corner_radius": 0.035,
+          "color": "#132029",
+          "opacity": 0.92,
+          "layer": 1
+        },
+        {
+          "id": "scene_2_tag",
+          "type": "text",
+          "parent_id": "scene_2_group",
+          "x": 0.06,
+          "y": 0.07,
+          "text": "PROBLEM",
+          "font_size": 0.026,
+          "max_width": 0.45,
+          "color": "#FF9900",
+          "layer": 3
+        },
+        {
+          "id": "scene_2_title",
+          "type": "text",
+          "parent_id": "scene_2_group",
+          "x": 0.06,
+          "y": 0.14,
+          "text": "HBM Access Bottleneck",
+          "font_size": 0.042,
+          "max_width": 0.88,
+          "color": "#F5F7F8",
+          "layer": 3
+        },
+        {
+          "id": "scene_2_comp",
+          "type": "component",
+          "parent_id": "scene_2_group",
+          "x": 0.06,
+          "y": 0.24,
+          "width": 0.88,
+          "height": 0.62,
+          "color": "#FF9900",
+          "component": "dataFlow",
+          "params": {
+            "nodes": [
+              "PDF",
+              "Claims",
+              "Graph",
+              "Reel"
+            ]
+          },
+          "layer": 2
+        },
+        {
+          "id": "scene_2_foot",
+          "type": "text",
+          "parent_id": "scene_2_group",
+          "x": 0.06,
+          "y": 0.91,
+          "text": "Evidence: claim_3, claim_4",
+          "font_size": 0.024,
+          "max_width": 0.88,
+          "color": "#94A3B8",
+          "layer": 3
+        }
+      ],
+      "tracks": [
+        {
+          "target": "scene_2_comp",
+          "property": "highlight",
+          "easing": "easeInOut",
+          "keys": [
+            {
+              "t_ms": 4500,
+              "value": 0.15
+            },
+            {
+              "t_ms": 7500,
+              "value": 0.95
+            },
+            {
+              "t_ms": 10500,
+              "value": 0.45
+            }
+          ]
+        },
+        {
+          "target": "scene_2_group",
+          "property": "opacity",
+          "easing": "easeOut",
+          "keys": [
+            {
+              "t_ms": 4500,
+              "value": 0.25
+            },
+            {
+              "t_ms": 4850,
+              "value": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scene_3",
+      "start_ms": 10500,
+      "end_ms": 18000,
+      "narration": "FlashAttention uses tiling to perform attention inside fast SRAM and recomputes values during backward passes.",
+      "transition": "fade",
+      "claim_ids": [
+        "claim_3"
+      ],
+      "objects": [
+        {
+          "id": "scene_3_group",
+          "type": "group",
+          "x": 0.06,
+          "y": 0.22,
+          "width": 0.88,
+          "height": 0.68,
+          "color": "#132029",
+          "layer": 0,
+          "clip": true
+        },
+        {
+          "id": "scene_3_panel",
+          "type": "rect",
+          "parent_id": "scene_3_group",
+          "x": 0.0,
+          "y": 0.0,
+          "width": 1.0,
+          "height": 1.0,
+          "corner_radius": 0.035,
+          "color": "#132029",
+          "opacity": 0.92,
+          "layer": 1
+        },
+        {
+          "id": "scene_3_tag",
+          "type": "text",
+          "parent_id": "scene_3_group",
+          "x": 0.06,
+          "y": 0.07,
+          "text": "SOLUTION",
+          "font_size": 0.026,
+          "max_width": 0.45,
+          "color": "#00CC66",
+          "layer": 3
+        },
+        {
+          "id": "scene_3_title",
+          "type": "text",
+          "parent_id": "scene_3_group",
+          "x": 0.06,
+          "y": 0.14,
+          "text": "SRAM Tiling and Recomputation",
+          "font_size": 0.042,
+          "max_width": 0.88,
+          "color": "#F5F7F8",
+          "layer": 3
+        },
+        {
+          "id": "scene_3_comp",
+          "type": "component",
+          "parent_id": "scene_3_group",
+          "x": 0.06,
+          "y": 0.24,
+          "width": 0.88,
+          "height": 0.62,
+          "color": "#00CC66",
+          "component": "matrixTransform",
+          "params": {
+            "rotation_degrees": 28.0,
+            "scale": 1.15
+          },
+          "layer": 2
+        },
+        {
+          "id": "scene_3_foot",
+          "type": "text",
+          "parent_id": "scene_3_group",
+          "x": 0.06,
+          "y": 0.91,
+          "text": "Evidence: claim_3",
+          "font_size": 0.024,
+          "max_width": 0.88,
+          "color": "#94A3B8",
+          "layer": 3
+        }
+      ],
+      "tracks": [
+        {
+          "target": "scene_3_comp",
+          "property": "highlight",
+          "easing": "easeInOut",
+          "keys": [
+            {
+              "t_ms": 10500,
+              "value": 0.15
+            },
+            {
+              "t_ms": 14250,
+              "value": 0.95
+            },
+            {
+              "t_ms": 18000,
+              "value": 0.45
+            }
+          ]
+        },
+        {
+          "target": "scene_3_group",
+          "property": "opacity",
+          "easing": "easeOut",
+          "keys": [
+            {
+              "t_ms": 10500,
+              "value": 0.25
+            },
+            {
+              "t_ms": 10850,
+              "value": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scene_4",
+      "start_ms": 18000,
+      "end_ms": 25500,
+      "narration": "This delivers up to a 7.6x speedup on attention and enables Transformers on Path-X with 61.4% accuracy.",
+      "transition": "fade",
+      "claim_ids": [
+        "claim_2",
+        "claim_3"
+      ],
+      "objects": [
+        {
+          "id": "scene_4_group",
+          "type": "group",
+          "x": 0.06,
+          "y": 0.22,
+          "width": 0.88,
+          "height": 0.68,
+          "color": "#132029",
+          "layer": 0,
+          "clip": true
+        },
+        {
+          "id": "scene_4_panel",
+          "type": "rect",
+          "parent_id": "scene_4_group",
+          "x": 0.0,
+          "y": 0.0,
+          "width": 1.0,
+          "height": 1.0,
+          "corner_radius": 0.035,
+          "color": "#132029",
+          "opacity": 0.92,
+          "layer": 1
+        },
+        {
+          "id": "scene_4_tag",
+          "type": "text",
+          "parent_id": "scene_4_group",
+          "x": 0.06,
+          "y": 0.07,
+          "text": "RESULT",
+          "font_size": 0.026,
+          "max_width": 0.45,
+          "color": "#3399FF",
+          "layer": 3
+        },
+        {
+          "id": "scene_4_title",
+          "type": "text",
+          "parent_id": "scene_4_group",
+          "x": 0.06,
+          "y": 0.14,
+          "text": "Performance Speedup and Reach",
+          "font_size": 0.042,
+          "max_width": 0.88,
+          "color": "#F5F7F8",
+          "layer": 3
+        },
+        {
+          "id": "scene_4_comp",
+          "type": "component",
+          "parent_id": "scene_4_group",
+          "x": 0.06,
+          "y": 0.24,
+          "width": 0.88,
+          "height": 0.62,
+          "color": "#3399FF",
+          "component": "barChart",
+          "params": {
+            "values": [
+              0.42,
+              0.78,
+              0.91
+            ],
+            "labels": [
+              "Base",
+              "Abl",
+              "Ours"
+            ]
+          },
+          "layer": 2
+        },
+        {
+          "id": "scene_4_foot",
+          "type": "text",
+          "parent_id": "scene_4_group",
+          "x": 0.06,
+          "y": 0.91,
+          "text": "Evidence: claim_2, claim_3",
+          "font_size": 0.024,
+          "max_width": 0.88,
+          "color": "#94A3B8",
+          "layer": 3
+        }
+      ],
+      "tracks": [
+        {
+          "target": "scene_4_comp",
+          "property": "highlight",
+          "easing": "easeInOut",
+          "keys": [
+            {
+              "t_ms": 18000,
+              "value": 0.15
+            },
+            {
+              "t_ms": 21750,
+              "value": 0.95
+            },
+            {
+              "t_ms": 25500,
+              "value": 0.45
+            }
+          ]
+        },
+        {
+          "target": "scene_4_group",
+          "property": "opacity",
+          "easing": "easeOut",
+          "keys": [
+            {
+              "t_ms": 18000,
+              "value": 0.25
+            },
+            {
+              "t_ms": 18350,
+              "value": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scene_5",
+      "start_ms": 25500,
+      "end_ms": 30000,
+      "narration": "However, implementing these custom IO-aware operations requires writing low-level CUDA kernels.",
+      "transition": "fade",
+      "claim_ids": [],
+      "objects": [
+        {
+          "id": "scene_5_group",
+          "type": "group",
+          "x": 0.06,
+          "y": 0.22,
+          "width": 0.88,
+          "height": 0.68,
+          "color": "#132029",
+          "layer": 0,
+          "clip": true
+        },
+        {
+          "id": "scene_5_panel",
+          "type": "rect",
+          "parent_id": "scene_5_group",
+          "x": 0.0,
+          "y": 0.0,
+          "width": 1.0,
+          "height": 1.0,
+          "corner_radius": 0.035,
+          "color": "#132029",
+          "opacity": 0.92,
+          "layer": 1
+        },
+        {
+          "id": "scene_5_tag",
+          "type": "text",
+          "parent_id": "scene_5_group",
+          "x": 0.06,
+          "y": 0.07,
+          "text": "LIMITATION",
+          "font_size": 0.026,
+          "max_width": 0.45,
+          "color": "#999999",
+          "layer": 3
+        },
+        {
+          "id": "scene_5_title",
+          "type": "text",
+          "parent_id": "scene_5_group",
+          "x": 0.06,
+          "y": 0.14,
+          "text": "Implementation Overhead",
+          "font_size": 0.042,
+          "max_width": 0.88,
+          "color": "#F5F7F8",
+          "layer": 3
+        },
+        {
+          "id": "scene_5_comp",
+          "type": "component",
+          "parent_id": "scene_5_group",
+          "x": 0.06,
+          "y": 0.24,
+          "width": 0.88,
+          "height": 0.62,
+          "color": "#999999",
+          "component": "algorithmSteps",
+          "params": {
+            "labels": [
+              "Parse",
+              "Encode",
+              "Verify",
+              "Output"
+            ]
+          },
+          "layer": 2
+        },
+        {
+          "id": "scene_5_foot",
+          "type": "text",
+          "parent_id": "scene_5_group",
+          "x": 0.06,
+          "y": 0.91,
+          "text": "Paper-derived structure",
+          "font_size": 0.024,
+          "max_width": 0.88,
+          "color": "#94A3B8",
+          "layer": 3
+        }
+      ],
+      "tracks": [
+        {
+          "target": "scene_5_comp",
+          "property": "highlight",
+          "easing": "easeInOut",
+          "keys": [
+            {
+              "t_ms": 25500,
+              "value": 0.15
+            },
+            {
+              "t_ms": 27750,
+              "value": 0.95
+            },
+            {
+              "t_ms": 30000,
+              "value": 0.45
+            }
+          ]
+        },
+        {
+          "target": "scene_5_group",
+          "property": "opacity",
+          "easing": "easeOut",
+          "keys": [
+            {
+              "t_ms": 25500,
+              "value": 0.25
+            },
+            {
+              "t_ms": 25850,
+              "value": 1.0
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "captions": [
+    {
+      "start_ms": 0,
+      "end_ms": 4500,
+      "text": "Attention complexity scales quadratically with sequence length"
+    },
+    {
+      "start_ms": 4500,
+      "end_ms": 10500,
+      "text": "Repeated reads and writes to slow GPU HBM"
+    },
+    {
+      "start_ms": 10500,
+      "end_ms": 18000,
+      "text": "Block-wise computation inside fast on-chip SRAM"
+    },
+    {
+      "start_ms": 18000,
+      "end_ms": 25500,
+      "text": "7.6x faster attention and enhanced long-context performance"
+    },
+    {
+      "start_ms": 25500,
+      "end_ms": 30000,
+      "text": "Requires dedicated low-level CUDA implementations"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "job_id": "job-de5483296878",
+  "paper_id": "paper-e9a0d3128767",
+  "title": "LORA: LOW-RANK ADAPTATION OF LARGE LANGUAGE MODELS",
+  "duration_s": 30,
+  "model_name": "qwen3:0.6b",
+  "status": "failed",
+  "review_status": "failed",
+  "page_count": 26,
+  "supported_claims_count": 0,
+  "rejected_claims_count": 0,
+  "stage_timings": [
+    {
+      "stage": "extracting",
+      "duration_ms": 0
+    }
+  ],
+  "total_duration_ms": 15641,
+  "peak_memory_mb": 2.2,
+  "warnings": [],
+  "error": "Model output failed ResearchAnalysis validation: 7 validation errors for ResearchAnalysis\nmain_question\n  Field required [type=missing, input_value={'title': 'The quantity s...pected range of [0,1].'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.11/v/missing\nexisting_limitation\n  Field required [type=missing, input_value={'title': 'The quantity s...pected range"
+}

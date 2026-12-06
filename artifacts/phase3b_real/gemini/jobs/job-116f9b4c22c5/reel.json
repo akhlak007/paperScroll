@@ -1,0 +1,730 @@
+{
+  "schema_version": 1,
+  "paper_id": "paper-bdfaa68d8984",
+  "title": "Attention Is All You Need",
+  "subtitle": "Transformer Attention Architecture",
+  "duration_ms": 30000,
+  "language": "en",
+  "fixture_label": "AI Generated \u00b7 Reviewed",
+  "claims": [
+    {
+      "id": "claim_1",
+      "text": "The Transformer network architecture is based solely on attention mechanisms, dispensing with recurrence and convolutions entirely.",
+      "page": 1,
+      "section": "Abstract",
+      "quote": "We propose a new simple network architecture, the Transformer, based solely on attention mechanisms, dispensing with recurrence and convolutions entirely."
+    },
+    {
+      "id": "claim_2",
+      "text": "Scaled dot-product attention computes the attention weights by scaling the dot products of the query with all keys by 1 over the square root of dk before applying softmax.",
+      "page": 4,
+      "section": "3.2.1 Scaled Dot-Product Attention",
+      "quote": "We compute the dot products of the query with all keys, divide each by \u221adk, and apply a softmax function to obtain the weights on the values."
+    },
+    {
+      "id": "claim_3",
+      "text": "The model uses 8 parallel attention layers (heads) where each head has key and value dimensions equal to dmodel divided by h, which is 64.",
+      "page": 5,
+      "section": "3.2.2 Multi-Head Attention",
+      "quote": "In this work we employ h = 8 parallel attention layers, or heads. For each of these we use dk = dv = dmodel/h = 64."
+    },
+    {
+      "id": "claim_4",
+      "text": "In the Transformer, the number of operations required to relate signals from two arbitrary positions is reduced to a constant number of operations.",
+      "page": 2,
+      "section": "Introduction / Background",
+      "quote": "In the Transformer this is reduced to a constant number of operations, albeit at the cost of reduced effective resolution due to averaging attention-weighted positions"
+    },
+    {
+      "id": "claim_5",
+      "text": "A 4-layer transformer was trained on the Wall Street Journal portion of the Penn Treebank containing approximately 40K training sentences for constituency parsing.",
+      "page": 9,
+      "section": "6.3 English Constituency Parsing",
+      "quote": "We trained a 4-layer transformer with dmodel = 1024on the Wall Street Journal (WSJ) portion of the Penn Treebank [25], about 40K training sentences."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "start_ms": 0,
+      "end_ms": 4500,
+      "narration": "Can sequence models achieve state-of-the-art results without recurrent networks or convolutions?",
+      "transition": "fade",
+      "claim_ids": [
+        "claim_1"
+      ],
+      "objects": [
+        {
+          "id": "scene_1_group",
+          "type": "group",
+          "x": 0.06,
+          "y": 0.22,
+          "width": 0.88,
+          "height": 0.68,
+          "color": "#132029",
+          "layer": 0,
+          "clip": true
+        },
+        {
+          "id": "scene_1_panel",
+          "type": "rect",
+          "parent_id": "scene_1_group",
+          "x": 0.0,
+          "y": 0.0,
+          "width": 1.0,
+          "height": 1.0,
+          "corner_radius": 20,
+          "color": "#132029",
+          "opacity": 0.92,
+          "layer": 1
+        },
+        {
+          "id": "scene_1_tag",
+          "type": "text",
+          "parent_id": "scene_1_group",
+          "x": 0.06,
+          "y": 0.07,
+          "text": "HOOK",
+          "font_size": 11,
+          "max_width": 0.45,
+          "color": "#4A90E2",
+          "layer": 3
+        },
+        {
+          "id": "scene_1_title",
+          "type": "text",
+          "parent_id": "scene_1_group",
+          "x": 0.06,
+          "y": 0.14,
+          "text": "Rethinking Sequence Models",
+          "font_size": 18,
+          "max_width": 0.88,
+          "color": "#F5F7F8",
+          "layer": 3
+        },
+        {
+          "id": "scene_1_comp",
+          "type": "component",
+          "parent_id": "scene_1_group",
+          "x": 0.06,
+          "y": 0.24,
+          "width": 0.88,
+          "height": 0.62,
+          "color": "#4A90E2",
+          "component": "neuralNetwork",
+          "params": {
+            "layers": [
+              3,
+              5,
+              4,
+              2
+            ]
+          },
+          "layer": 2
+        },
+        {
+          "id": "scene_1_foot",
+          "type": "text",
+          "parent_id": "scene_1_group",
+          "x": 0.06,
+          "y": 0.91,
+          "text": "Evidence: claim_1",
+          "font_size": 11,
+          "max_width": 0.88,
+          "color": "#94A3B8",
+          "layer": 3
+        }
+      ],
+      "tracks": [
+        {
+          "target": "scene_1_comp",
+          "property": "highlight",
+          "easing": "easeInOut",
+          "keys": [
+            {
+              "t_ms": 0,
+              "value": 0.15
+            },
+            {
+              "t_ms": 2250,
+              "value": 0.95
+            },
+            {
+              "t_ms": 4500,
+              "value": 0.45
+            }
+          ]
+        },
+        {
+          "target": "scene_1_group",
+          "property": "opacity",
+          "easing": "easeOut",
+          "keys": [
+            {
+              "t_ms": 0,
+              "value": 0.75
+            },
+            {
+              "t_ms": 350,
+              "value": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scene_2",
+      "start_ms": 4500,
+      "end_ms": 10500,
+      "narration": "Traditional recurrent models process tokens sequentially, creating bottlenecks that prevent parallel computing during training.",
+      "transition": "fade",
+      "claim_ids": [
+        "claim_4"
+      ],
+      "objects": [
+        {
+          "id": "scene_2_group",
+          "type": "group",
+          "x": 0.06,
+          "y": 0.22,
+          "width": 0.88,
+          "height": 0.68,
+          "color": "#132029",
+          "layer": 0,
+          "clip": true
+        },
+        {
+          "id": "scene_2_panel",
+          "type": "rect",
+          "parent_id": "scene_2_group",
+          "x": 0.0,
+          "y": 0.0,
+          "width": 1.0,
+          "height": 1.0,
+          "corner_radius": 20,
+          "color": "#132029",
+          "opacity": 0.92,
+          "layer": 1
+        },
+        {
+          "id": "scene_2_tag",
+          "type": "text",
+          "parent_id": "scene_2_group",
+          "x": 0.06,
+          "y": 0.07,
+          "text": "ILLUSTRATIVE",
+          "font_size": 11,
+          "max_width": 0.45,
+          "color": "#F59E0B",
+          "layer": 3
+        },
+        {
+          "id": "scene_2_title",
+          "type": "text",
+          "parent_id": "scene_2_group",
+          "x": 0.06,
+          "y": 0.14,
+          "text": "Sequential Bottlenecks",
+          "font_size": 18,
+          "max_width": 0.88,
+          "color": "#F5F7F8",
+          "layer": 3
+        },
+        {
+          "id": "scene_2_comp",
+          "type": "component",
+          "parent_id": "scene_2_group",
+          "x": 0.06,
+          "y": 0.24,
+          "width": 0.88,
+          "height": 0.62,
+          "color": "#E74C3C",
+          "component": "dataFlow",
+          "params": {
+            "nodes": [
+              "PDF",
+              "Claims",
+              "Graph",
+              "Reel"
+            ]
+          },
+          "layer": 2
+        },
+        {
+          "id": "scene_2_foot",
+          "type": "text",
+          "parent_id": "scene_2_group",
+          "x": 0.06,
+          "y": 0.91,
+          "text": "Illustrative diagram \u2014 see evidence",
+          "font_size": 11,
+          "max_width": 0.88,
+          "color": "#94A3B8",
+          "layer": 3
+        }
+      ],
+      "tracks": [
+        {
+          "target": "scene_2_comp",
+          "property": "highlight",
+          "easing": "easeInOut",
+          "keys": [
+            {
+              "t_ms": 4500,
+              "value": 0.15
+            },
+            {
+              "t_ms": 7500,
+              "value": 0.95
+            },
+            {
+              "t_ms": 10500,
+              "value": 0.45
+            }
+          ]
+        },
+        {
+          "target": "scene_2_group",
+          "property": "opacity",
+          "easing": "easeOut",
+          "keys": [
+            {
+              "t_ms": 4500,
+              "value": 0.25
+            },
+            {
+              "t_ms": 4850,
+              "value": 1.0
+            }
+          ]
+        },
+        {
+          "target": "@camera",
+          "property": "camera_x",
+          "easing": "easeInOut",
+          "keys": [
+            {
+              "t_ms": 4500,
+              "value": -0.02
+            },
+            {
+              "t_ms": 10500,
+              "value": 0.02
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scene_3",
+      "start_ms": 10500,
+      "end_ms": 19500,
+      "narration": "The Transformer uses Multi-Head Scaled Dot-Product Attention, projecting queries and keys across eight parallel heads.",
+      "transition": "zoom",
+      "claim_ids": [
+        "claim_2",
+        "claim_3"
+      ],
+      "objects": [
+        {
+          "id": "scene_3_group",
+          "type": "group",
+          "x": 0.06,
+          "y": 0.22,
+          "width": 0.88,
+          "height": 0.68,
+          "color": "#132029",
+          "layer": 0,
+          "clip": true
+        },
+        {
+          "id": "scene_3_panel",
+          "type": "rect",
+          "parent_id": "scene_3_group",
+          "x": 0.0,
+          "y": 0.0,
+          "width": 1.0,
+          "height": 1.0,
+          "corner_radius": 20,
+          "color": "#132029",
+          "opacity": 0.92,
+          "layer": 1
+        },
+        {
+          "id": "scene_3_tag",
+          "type": "text",
+          "parent_id": "scene_3_group",
+          "x": 0.06,
+          "y": 0.07,
+          "text": "MECHANISM",
+          "font_size": 11,
+          "max_width": 0.45,
+          "color": "#9B59B6",
+          "layer": 3
+        },
+        {
+          "id": "scene_3_title",
+          "type": "text",
+          "parent_id": "scene_3_group",
+          "x": 0.06,
+          "y": 0.14,
+          "text": "Multi-Head Self-Attention",
+          "font_size": 18,
+          "max_width": 0.88,
+          "color": "#F5F7F8",
+          "layer": 3
+        },
+        {
+          "id": "scene_3_comp",
+          "type": "component",
+          "parent_id": "scene_3_group",
+          "x": 0.06,
+          "y": 0.24,
+          "width": 0.88,
+          "height": 0.62,
+          "color": "#9B59B6",
+          "component": "transformerAttention",
+          "params": {
+            "tokens": [
+              "INPUT",
+              "ATTEND",
+              "CONTEXT",
+              "OUT"
+            ]
+          },
+          "layer": 2
+        },
+        {
+          "id": "scene_3_foot",
+          "type": "text",
+          "parent_id": "scene_3_group",
+          "x": 0.06,
+          "y": 0.91,
+          "text": "Evidence: claim_2, claim_3",
+          "font_size": 11,
+          "max_width": 0.88,
+          "color": "#94A3B8",
+          "layer": 3
+        }
+      ],
+      "tracks": [
+        {
+          "target": "scene_3_comp",
+          "property": "highlight",
+          "easing": "easeInOut",
+          "keys": [
+            {
+              "t_ms": 10500,
+              "value": 0.15
+            },
+            {
+              "t_ms": 15000,
+              "value": 0.95
+            },
+            {
+              "t_ms": 19500,
+              "value": 0.45
+            }
+          ]
+        },
+        {
+          "target": "scene_3_group",
+          "property": "opacity",
+          "easing": "easeOut",
+          "keys": [
+            {
+              "t_ms": 10500,
+              "value": 0.25
+            },
+            {
+              "t_ms": 10850,
+              "value": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scene_4",
+      "start_ms": 19500,
+      "end_ms": 25500,
+      "narration": "This architecture set a record 41.8 BLEU score on English-to-French translation with vastly faster training.",
+      "transition": "slideUp",
+      "claim_ids": [
+        "claim_1"
+      ],
+      "objects": [
+        {
+          "id": "scene_4_group",
+          "type": "group",
+          "x": 0.06,
+          "y": 0.22,
+          "width": 0.88,
+          "height": 0.68,
+          "color": "#132029",
+          "layer": 0,
+          "clip": true
+        },
+        {
+          "id": "scene_4_panel",
+          "type": "rect",
+          "parent_id": "scene_4_group",
+          "x": 0.0,
+          "y": 0.0,
+          "width": 1.0,
+          "height": 1.0,
+          "corner_radius": 20,
+          "color": "#132029",
+          "opacity": 0.92,
+          "layer": 1
+        },
+        {
+          "id": "scene_4_tag",
+          "type": "text",
+          "parent_id": "scene_4_group",
+          "x": 0.06,
+          "y": 0.07,
+          "text": "RESULT",
+          "font_size": 11,
+          "max_width": 0.45,
+          "color": "#2ECC71",
+          "layer": 3
+        },
+        {
+          "id": "scene_4_title",
+          "type": "text",
+          "parent_id": "scene_4_group",
+          "x": 0.06,
+          "y": 0.14,
+          "text": "State-of-the-Art Translation",
+          "font_size": 18,
+          "max_width": 0.88,
+          "color": "#F5F7F8",
+          "layer": 3
+        },
+        {
+          "id": "scene_4_comp",
+          "type": "component",
+          "parent_id": "scene_4_group",
+          "x": 0.06,
+          "y": 0.24,
+          "width": 0.88,
+          "height": 0.62,
+          "color": "#2ECC71",
+          "component": "barChart",
+          "params": {
+            "values": [
+              0.42,
+              0.78,
+              0.91
+            ],
+            "labels": [
+              "Base",
+              "Abl",
+              "Ours"
+            ]
+          },
+          "layer": 2
+        },
+        {
+          "id": "scene_4_foot",
+          "type": "text",
+          "parent_id": "scene_4_group",
+          "x": 0.06,
+          "y": 0.91,
+          "text": "Evidence: claim_1",
+          "font_size": 11,
+          "max_width": 0.88,
+          "color": "#94A3B8",
+          "layer": 3
+        }
+      ],
+      "tracks": [
+        {
+          "target": "scene_4_comp",
+          "property": "highlight",
+          "easing": "easeInOut",
+          "keys": [
+            {
+              "t_ms": 19500,
+              "value": 0.15
+            },
+            {
+              "t_ms": 22500,
+              "value": 0.95
+            },
+            {
+              "t_ms": 25500,
+              "value": 0.45
+            }
+          ]
+        },
+        {
+          "target": "scene_4_group",
+          "property": "opacity",
+          "easing": "easeOut",
+          "keys": [
+            {
+              "t_ms": 19500,
+              "value": 0.25
+            },
+            {
+              "t_ms": 19850,
+              "value": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scene_5",
+      "start_ms": 25500,
+      "end_ms": 30000,
+      "narration": "However, standard self-attention incurs quadratic computational complexity relative to sequence length.",
+      "transition": "fade",
+      "claim_ids": [
+        "claim_4"
+      ],
+      "objects": [
+        {
+          "id": "scene_5_group",
+          "type": "group",
+          "x": 0.06,
+          "y": 0.22,
+          "width": 0.88,
+          "height": 0.68,
+          "color": "#132029",
+          "layer": 0,
+          "clip": true
+        },
+        {
+          "id": "scene_5_panel",
+          "type": "rect",
+          "parent_id": "scene_5_group",
+          "x": 0.0,
+          "y": 0.0,
+          "width": 1.0,
+          "height": 1.0,
+          "corner_radius": 20,
+          "color": "#132029",
+          "opacity": 0.92,
+          "layer": 1
+        },
+        {
+          "id": "scene_5_tag",
+          "type": "text",
+          "parent_id": "scene_5_group",
+          "x": 0.06,
+          "y": 0.07,
+          "text": "ILLUSTRATIVE",
+          "font_size": 11,
+          "max_width": 0.45,
+          "color": "#F59E0B",
+          "layer": 3
+        },
+        {
+          "id": "scene_5_title",
+          "type": "text",
+          "parent_id": "scene_5_group",
+          "x": 0.06,
+          "y": 0.14,
+          "text": "Complexity Constraints",
+          "font_size": 18,
+          "max_width": 0.88,
+          "color": "#F5F7F8",
+          "layer": 3
+        },
+        {
+          "id": "scene_5_comp",
+          "type": "component",
+          "parent_id": "scene_5_group",
+          "x": 0.06,
+          "y": 0.24,
+          "width": 0.88,
+          "height": 0.62,
+          "color": "#F39C12",
+          "component": "functionGraph",
+          "params": {
+            "function": "sigmoid"
+          },
+          "layer": 2
+        },
+        {
+          "id": "scene_5_foot",
+          "type": "text",
+          "parent_id": "scene_5_group",
+          "x": 0.06,
+          "y": 0.91,
+          "text": "Illustrative diagram \u2014 see evidence",
+          "font_size": 11,
+          "max_width": 0.88,
+          "color": "#94A3B8",
+          "layer": 3
+        }
+      ],
+      "tracks": [
+        {
+          "target": "scene_5_comp",
+          "property": "highlight",
+          "easing": "easeInOut",
+          "keys": [
+            {
+              "t_ms": 25500,
+              "value": 0.15
+            },
+            {
+              "t_ms": 27750,
+              "value": 0.95
+            },
+            {
+              "t_ms": 30000,
+              "value": 0.45
+            }
+          ]
+        },
+        {
+          "target": "scene_5_group",
+          "property": "opacity",
+          "easing": "easeOut",
+          "keys": [
+            {
+              "t_ms": 25500,
+              "value": 0.25
+            },
+            {
+              "t_ms": 25850,
+              "value": 1.0
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "captions": [
+    {
+      "start_ms": 0,
+      "end_ms": 4500,
+      "text": "Removing recurrence and convolution"
+    },
+    {
+      "start_ms": 4500,
+      "end_ms": 10500,
+      "text": "Sequential processing limits parallelization"
+    },
+    {
+      "start_ms": 10500,
+      "end_ms": 19500,
+      "text": "8 parallel attention heads calculate scaled dot-products"
+    },
+    {
+      "start_ms": 19500,
+      "end_ms": 25500,
+      "text": "High BLEU score achieved in 3.5 GPU days"
+    },
+    {
+      "start_ms": 25500,
+      "end_ms": 30000,
+      "text": "Quadratic memory growth with longer input sequences"
+    }
+  ]
+}

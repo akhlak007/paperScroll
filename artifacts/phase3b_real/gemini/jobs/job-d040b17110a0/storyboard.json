@@ -1,0 +1,94 @@
+{
+  "paper_id": "paper-bdfaa68d8984",
+  "title": "Attention Is All You Need",
+  "subtitle": "Transformer Attention Architecture",
+  "duration_ms": 30000,
+  "scenes": [
+    {
+      "id": "scene_1",
+      "purpose": "hook",
+      "title": "Rethinking Sequence Models",
+      "narration": "Can sequence models achieve state-of-the-art results without recurrent networks or convolutions?",
+      "caption": "Removing recurrence and convolution",
+      "component": "neuralNetwork",
+      "component_params": {},
+      "accent_color": "#4A90E2",
+      "transition": "fade",
+      "motion_focus": "highlight",
+      "claim_ids": [
+        "claim_1"
+      ],
+      "is_illustrative": false,
+      "duration_share": 0.15
+    },
+    {
+      "id": "scene_2",
+      "purpose": "problem",
+      "title": "Sequential Bottlenecks",
+      "narration": "Traditional recurrent models process tokens sequentially, creating bottlenecks that prevent parallel computing during training.",
+      "caption": "Sequential processing limits parallelization",
+      "component": "dataFlow",
+      "component_params": {},
+      "accent_color": "#E74C3C",
+      "transition": "fade",
+      "motion_focus": "pan_right",
+      "claim_ids": [
+        "claim_4"
+      ],
+      "is_illustrative": true,
+      "duration_share": 0.2
+    },
+    {
+      "id": "scene_3",
+      "purpose": "mechanism",
+      "title": "Multi-Head Self-Attention",
+      "narration": "The Transformer uses Multi-Head Scaled Dot-Product Attention, projecting queries and keys across eight parallel heads.",
+      "caption": "8 parallel attention heads calculate scaled dot-products",
+      "component": "transformerAttention",
+      "component_params": {},
+      "accent_color": "#9B59B6",
+      "transition": "zoom",
+      "motion_focus": "highlight",
+      "claim_ids": [
+        "claim_2",
+        "claim_3"
+      ],
+      "is_illustrative": false,
+      "duration_share": 0.3
+    },
+    {
+      "id": "scene_4",
+      "purpose": "result",
+      "title": "State-of-the-Art Translation",
+      "narration": "This architecture set a record 41.8 BLEU score on English-to-French translation with vastly faster training.",
+      "caption": "High BLEU score achieved in 3.5 GPU days",
+      "component": "barChart",
+      "component_params": {},
+      "accent_color": "#2ECC71",
+      "transition": "slideUp",
+      "motion_focus": "draw",
+      "claim_ids": [
+        "claim_1"
+      ],
+      "is_illustrative": false,
+      "duration_share": 0.2
+    },
+    {
+      "id": "scene_5",
+      "purpose": "limitation",
+      "title": "Complexity Constraints",
+      "narration": "However, standard self-attention incurs quadratic computational complexity relative to sequence length.",
+      "caption": "Quadratic memory growth with longer input sequences",
+      "component": "functionGraph",
+      "component_params": {},
+      "accent_color": "#F39C12",
+      "transition": "fade",
+      "motion_focus": "highlight",
+      "claim_ids": [
+        "claim_4"
+      ],
+      "is_illustrative": true,
+      "duration_share": 0.15
+    }
+  ]
+}

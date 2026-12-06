@@ -1,0 +1,144 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://paperscroll.local/schemas/reel.v1.schema.json",
+  "title": "PaperScroll Reel v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "paper_id", "title", "subtitle", "duration_ms", "language", "fixture_label", "claims", "scenes", "captions"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "paper_id": {"type": "string", "minLength": 1},
+    "title": {"type": "string", "minLength": 1, "maxLength": 120},
+    "subtitle": {"type": "string"},
+    "duration_ms": {"type": "integer", "minimum": 1, "maximum": 60000},
+    "language": {"type": "string", "minLength": 2},
+    "fixture_label": {"type": "string", "minLength": 1},
+    "claims": {"type": "array", "items": {"$ref": "#/$defs/claim"}},
+    "scenes": {"type": "array", "minItems": 1, "maxItems": 12, "items": {"$ref": "#/$defs/scene"}},
+    "captions": {"type": "array", "items": {"$ref": "#/$defs/caption"}}
+  },
+  "$defs": {
+    "claim": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "text", "page", "section", "quote"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "text": {"type": "string"},
+        "page": {"type": "integer", "minimum": 0},
+        "section": {"type": "string"},
+        "quote": {"type": "string"}
+      }
+    },
+    "scene": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "start_ms", "end_ms", "narration", "claim_ids", "objects", "tracks"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "start_ms": {"type": "integer", "minimum": 0},
+        "end_ms": {"type": "integer", "minimum": 1},
+        "narration": {"type": "string", "maxLength": 300},
+        "transition": {"enum": ["fade", "slideUp", "zoom"]},
+        "claim_ids": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+        "objects": {"type": "array", "maxItems": 80, "items": {"$ref": "#/$defs/object"}},
+        "tracks": {"type": "array", "items": {"$ref": "#/$defs/track"}}
+      }
+    },
+    "object": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "type"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "type": {"enum": ["circle", "rect", "line", "arrow", "path", "text", "graph", "group", "polygon", "curve", "symbol", "particleFlow", "numericText", "component"]},
+        "x": {"type": "number", "minimum": 0, "maximum": 1},
+        "y": {"type": "number", "minimum": 0, "maximum": 1},
+        "x2": {"type": "number", "minimum": 0, "maximum": 1},
+        "y2": {"type": "number", "minimum": 0, "maximum": 1},
+        "width": {"type": "number", "minimum": 0, "maximum": 1},
+        "height": {"type": "number", "minimum": 0, "maximum": 1},
+        "radius": {"type": "number", "minimum": 0, "maximum": 1},
+        "corner_radius": {"type": "number", "minimum": 0},
+        "stroke_width": {"type": "number", "minimum": 0, "maximum": 1},
+        "opacity": {"type": "number", "minimum": 0, "maximum": 1},
+        "scale": {"type": "number"},
+        "rotation": {"type": "number"},
+        "highlight": {"type": "number", "minimum": 0, "maximum": 1},
+        "color": {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}([0-9A-Fa-f]{2})?$"},
+        "text": {"type": "string"},
+        "font_size": {"type": "number", "minimum": 0},
+        "max_width": {"type": "number", "minimum": 0, "maximum": 1},
+        "points": {"type": "array", "minItems": 2, "maxItems": 64, "items": {"type": "array", "prefixItems": [{"type": "number", "minimum": 0, "maximum": 1}, {"type": "number", "minimum": 0, "maximum": 1}], "minItems": 2, "maxItems": 2}},
+        "values": {"type": "array", "minItems": 2, "maxItems": 64, "items": {"type": "number", "minimum": 0, "maximum": 1}}
+        ,"parent_id": {"type": "string", "minLength": 1}
+        ,"relative_to": {"type": "string", "minLength": 1}
+        ,"offset_x": {"type": "number", "minimum": -1, "maximum": 1}
+        ,"offset_y": {"type": "number", "minimum": -1, "maximum": 1}
+        ,"anchor": {"enum": ["center", "topLeft", "top", "topRight", "left", "right", "bottomLeft", "bottom", "bottomRight"]}
+        ,"layer": {"type": "integer", "minimum": -20, "maximum": 20}
+        ,"clip": {"type": "boolean"}
+        ,"dash": {"type": "array", "prefixItems": [{"type": "number", "minimum": 0.005, "maximum": 1}, {"type": "number", "minimum": 0.005, "maximum": 1}], "minItems": 2, "maxItems": 2}
+        ,"arrow_head": {"type": "boolean"}
+        ,"fill": {"type": "boolean"}
+        ,"closed": {"type": "boolean"}
+        ,"symbol": {"type": "string", "maxLength": 160}
+        ,"precision": {"type": "integer", "minimum": 0, "maximum": 4}
+        ,"prefix": {"type": "string", "maxLength": 160}
+        ,"suffix": {"type": "string", "maxLength": 160}
+        ,"component": {"enum": ["neuralNetwork", "transformerAttention", "roboticArm", "algorithmSteps", "functionGraph", "barChart", "flowchart", "visionPipeline", "matrixTransform", "dataFlow"]}
+        ,"params": {"type": "object", "maxProperties": 24, "additionalProperties": {"oneOf": [{"type": "number"}, {"type": "string", "maxLength": 80}, {"type": "boolean"}, {"type": "null"}, {"type": "array", "minItems": 1, "maxItems": 16, "items": {"oneOf": [{"type": "number"}, {"type": "string", "maxLength": 40}, {"type": "boolean"}]}}]}}
+        ,"particle_count": {"type": "integer", "minimum": 1, "maximum": 32}
+        ,"draw_progress": {"type": "number", "minimum": 0, "maximum": 1}
+        ,"value": {"type": "number"}
+      },
+      "allOf": [
+        {"if": {"properties": {"type": {"const": "circle"}}}, "then": {"required": ["x", "y", "radius", "color"]}},
+        {"if": {"properties": {"type": {"enum": ["rect", "group"]}}}, "then": {"required": ["x", "y", "width", "height", "color"]}},
+        {"if": {"properties": {"type": {"enum": ["line", "arrow"]}}}, "then": {"required": ["x", "y", "x2", "y2", "color"]}},
+        {"if": {"properties": {"type": {"enum": ["path", "polygon", "particleFlow"]}}}, "then": {"required": ["points", "color"]}},
+        {"if": {"properties": {"type": {"const": "curve"}}}, "then": {"required": ["points", "color"], "properties": {"points": {"minItems": 4, "maxItems": 4}}}},
+        {"if": {"properties": {"type": {"const": "text"}}}, "then": {"required": ["x", "y", "text", "font_size", "max_width", "color"]}},
+        {"if": {"properties": {"type": {"const": "graph"}}}, "then": {"required": ["x", "y", "width", "height", "values", "color"]}},
+        {"if": {"properties": {"type": {"const": "symbol"}}}, "then": {"required": ["x", "y", "symbol", "font_size", "color"]}},
+        {"if": {"properties": {"type": {"const": "particleFlow"}}}, "then": {"required": ["particle_count"]}},
+        {"if": {"properties": {"type": {"const": "numericText"}}}, "then": {"required": ["x", "y", "value", "font_size", "color"]}},
+        {"if": {"properties": {"type": {"const": "component"}}}, "then": {"required": ["x", "y", "width", "height", "component", "params"]}},
+        {"if": {"properties": {"type": {"const": "component"}, "component": {"const": "neuralNetwork"}}, "required": ["type", "component"]}, "then": {"properties": {"params": {"type": "object", "additionalProperties": false, "required": ["layers", "labels"], "properties": {"layers": {"type": "array", "minItems": 2, "maxItems": 6, "items": {"type": "integer", "minimum": 1, "maximum": 12}}, "labels": {"$ref": "#/$defs/shortLabels"}}}}}},
+        {"if": {"properties": {"type": {"const": "component"}, "component": {"const": "transformerAttention"}}, "required": ["type", "component"]}, "then": {"properties": {"params": {"type": "object", "additionalProperties": false, "required": ["tokens", "labels"], "properties": {"tokens": {"$ref": "#/$defs/shortLabels"}, "labels": {"$ref": "#/$defs/shortLabels"}}}}}},
+        {"if": {"properties": {"type": {"const": "component"}, "component": {"const": "roboticArm"}}, "required": ["type", "component"]}, "then": {"properties": {"params": {"type": "object", "additionalProperties": false, "required": ["reach", "lift", "labels"], "properties": {"reach": {"type": "number", "minimum": 0.2, "maximum": 1}, "lift": {"type": "number", "minimum": 0.2, "maximum": 1}, "labels": {"$ref": "#/$defs/shortLabels"}}}}}},
+        {"if": {"properties": {"type": {"const": "component"}, "component": {"const": "algorithmSteps"}}, "required": ["type", "component"]}, "then": {"properties": {"params": {"type": "object", "additionalProperties": false, "required": ["labels"], "properties": {"labels": {"$ref": "#/$defs/shortLabels"}}}}}},
+        {"if": {"properties": {"type": {"const": "component"}, "component": {"const": "functionGraph"}}, "required": ["type", "component"]}, "then": {"properties": {"params": {"type": "object", "additionalProperties": false, "required": ["function", "labels"], "properties": {"function": {"enum": ["sin", "quadratic", "sigmoid"]}, "labels": {"$ref": "#/$defs/shortLabels"}}}}}},
+        {"if": {"properties": {"type": {"const": "component"}, "component": {"const": "barChart"}}, "required": ["type", "component"]}, "then": {"properties": {"params": {"type": "object", "additionalProperties": false, "required": ["values", "labels", "value_labels"], "properties": {"values": {"type": "array", "minItems": 2, "maxItems": 8, "items": {"type": "number", "minimum": 0, "maximum": 1}}, "labels": {"$ref": "#/$defs/shortLabels"}, "value_labels": {"$ref": "#/$defs/shortLabels"}}}}}},
+        {"if": {"properties": {"type": {"const": "component"}, "component": {"const": "flowchart"}}, "required": ["type", "component"]}, "then": {"properties": {"params": {"type": "object", "additionalProperties": false, "required": ["labels"], "properties": {"labels": {"$ref": "#/$defs/shortLabels"}}}}}},
+        {"if": {"properties": {"type": {"const": "component"}, "component": {"const": "visionPipeline"}}, "required": ["type", "component"]}, "then": {"properties": {"params": {"type": "object", "additionalProperties": false, "required": ["stages"], "properties": {"stages": {"$ref": "#/$defs/shortLabels"}}}}}},
+        {"if": {"properties": {"type": {"const": "component"}, "component": {"const": "matrixTransform"}}, "required": ["type", "component"]}, "then": {"properties": {"params": {"type": "object", "additionalProperties": false, "required": ["rotation_degrees", "scale", "labels"], "properties": {"rotation_degrees": {"type": "number", "minimum": -90, "maximum": 90}, "scale": {"type": "number", "minimum": 0.4, "maximum": 1.8}, "labels": {"$ref": "#/$defs/shortLabels"}}}}}},
+        {"if": {"properties": {"type": {"const": "component"}, "component": {"const": "dataFlow"}}, "required": ["type", "component"]}, "then": {"properties": {"params": {"type": "object", "additionalProperties": false, "required": ["nodes"], "properties": {"nodes": {"type": "array", "minItems": 3, "maxItems": 8, "items": {"type": "string", "minLength": 1, "maxLength": 40}}}}}}}
+      ]
+    },
+    "shortLabels": {"type": "array", "minItems": 2, "maxItems": 8, "items": {"type": "string", "minLength": 1, "maxLength": 40}},
+    "track": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["target", "property", "keys"],
+      "properties": {
+        "target": {"type": "string", "minLength": 1},
+        "property": {"enum": ["x", "y", "opacity", "scale", "rotation", "highlight", "draw_progress", "value", "camera_x", "camera_y", "camera_zoom"]},
+        "easing": {"enum": ["linear", "easeIn", "easeOut", "easeInOut"]},
+        "keys": {"type": "array", "minItems": 2, "items": {"$ref": "#/$defs/keyframe"}}
+      }
+    },
+    "keyframe": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["t_ms", "value"],
+      "properties": {"t_ms": {"type": "integer", "minimum": 0}, "value": {"type": "number"}}
+    },
+    "caption": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["start_ms", "end_ms", "text"],
+      "properties": {"start_ms": {"type": "integer", "minimum": 0}, "end_ms": {"type": "integer", "minimum": 1}, "text": {"type": "string", "maxLength": 240}}
+    }
+  }
+}

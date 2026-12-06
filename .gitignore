@@ -1,0 +1,25 @@
+# Local secrets. Never commit API keys.
+backend/.env
+backend/.env.*
+!backend/.env.example
+
+# Local Python/runtime artifacts.
+backend/.venv/
+**/__pycache__/
+.pytest_cache/
+
+# Generated uploads, jobs, and public-cache entries.
+storage/
+
+# Flutter build & tool caches.
+app/build/
+app/.dart_tool/
+app/.flutter-plugins-dependencies
+
+# Downloaded evaluation PDFs (re-downloadable from official arXiv links).
+fixtures/papers/*.pdf
+artifacts/**/*.pdf
+
+# Temporary browser probe profiles.
+.tmp_*/
+

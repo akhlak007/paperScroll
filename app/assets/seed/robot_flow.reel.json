@@ -1,0 +1,18 @@
+{
+  "schema_version":1,"paper_id":"synthetic-robot-flow","title":"Observe, Plan, and Move","subtitle":"Synthetic robotic manipulation sequence — no real robot trial or performance claim.","duration_ms":21000,"language":"en","fixture_label":"Synthetic demo 2 of 5","claims":[],
+  "scenes":[
+    {"id":"observe","start_ms":0,"end_ms":7000,"transition":"slideUp","narration":"A perception stage turns an illustrative image grid into a compact observation.","claim_ids":[],"objects":[
+      {"id":"observePipeline","type":"component","x":0.5,"y":0.5,"width":0.86,"height":0.52,"component":"visionPipeline","params":{"stages":["Camera","Features","Objects"]}},
+      {"id":"observeTitle","type":"text","x":0.5,"y":0.15,"text":"1 · OBSERVE","font_size":0.05,"max_width":0.8,"color":"#FFFFFF"}
+    ],"tracks":[{"target":"observePipeline","property":"draw_progress","easing":"easeInOut","keys":[{"t_ms":0,"value":0},{"t_ms":7000,"value":1}]}]},
+    {"id":"plan","start_ms":7000,"end_ms":14000,"transition":"fade","narration":"A bounded process diagram connects observation, planning, and action.","claim_ids":[],"objects":[
+      {"id":"planFlow","type":"component","x":0.5,"y":0.48,"width":0.72,"height":0.64,"component":"flowchart","params":{"labels":["OBSERVATION","PLAN","ACTION"]}},
+      {"id":"planTitle","type":"text","x":0.5,"y":0.13,"text":"2 · PLAN","font_size":0.05,"max_width":0.8,"color":"#FFFFFF"}
+    ],"tracks":[{"target":"planFlow","property":"draw_progress","easing":"linear","keys":[{"t_ms":7000,"value":0},{"t_ms":14000,"value":1}]}]},
+    {"id":"act","start_ms":14000,"end_ms":21000,"transition":"zoom","narration":"Joint motion carries an illustrative object toward a target while the camera gently focuses.","claim_ids":[],"objects":[
+      {"id":"robot","type":"component","x":0.5,"y":0.51,"width":0.86,"height":0.58,"component":"roboticArm","params":{"reach":0.88,"lift":0.34,"labels":["Base joint","Payload"]}},
+      {"id":"actTitle","type":"text","x":0.5,"y":0.13,"text":"3 · ACT","font_size":0.05,"max_width":0.8,"color":"#FFFFFF"}
+    ],"tracks":[{"target":"robot","property":"draw_progress","easing":"easeInOut","keys":[{"t_ms":14000,"value":0},{"t_ms":21000,"value":1}]},{"target":"@camera","property":"camera_zoom","easing":"easeInOut","keys":[{"t_ms":14000,"value":1},{"t_ms":18000,"value":1.12},{"t_ms":21000,"value":1}]}]}
+  ],
+  "captions":[{"start_ms":0,"end_ms":7000,"text":"Observe: convert an image-like input into features."},{"start_ms":7000,"end_ms":14000,"text":"Plan: connect the observation to a bounded action sequence."},{"start_ms":14000,"end_ms":21000,"text":"Act: animate joint movement and object manipulation."}]
+}

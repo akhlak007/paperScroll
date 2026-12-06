@@ -1,0 +1,12 @@
+{
+  "title": "Attention Is All You Need",
+  "main_question": "Can sequence transduction models achieve state-of-the-art performance using solely attention mechanisms without relying on recurrence or convolutions?",
+  "motivation": "Recurrent models compute sequences sequentially, preventing parallelization within training examples and becoming inefficient at longer sequence lengths.",
+  "existing_limitation": "Recurrent models inherently preclude parallelization across sequence positions, while convolutional models require an increasing number of operations to relate distant input and output positions.",
+  "proposed_method": "The Transformer, a network architecture based entirely on multi-headed self-attention mechanisms for both the encoder and decoder, dispensing with recurrence and convolutions.",
+  "core_mechanism": "Scaled Dot-Product Attention combined with Multi-Head Attention, which projects queries, keys, and values into multiple subspaces to attend to information jointly at different positions.",
+  "key_contribution": "Eliminating recurrent and convolutional structures in favor of pure self-attention mechanisms, significantly reducing training time while allowing full parallelization.",
+  "main_result": "Achieved 28.4 BLEU on the WMT 2014 English-to-German task and established a new state-of-the-art 41.8 BLEU on WMT 2014 English-to-French after training for 3.5 days on eight GPUs.",
+  "limitations": "Averaging attention-weighted positions reduces effective resolution (counteracted with Multi-Head Attention), and self-attention has quadratic complexity with respect to sequence length.",
+  "domain_category": "transformer_attention"
+}

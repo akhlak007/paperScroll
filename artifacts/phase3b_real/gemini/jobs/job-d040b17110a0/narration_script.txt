@@ -1,0 +1,14 @@
+[HOOK] (15%)
+Can sequence models achieve state-of-the-art results without recurrent networks or convolutions?
+
+[PROBLEM] (20%)
+Traditional recurrent models process tokens sequentially, creating bottlenecks that prevent parallel computing during training.
+
+[MECHANISM] (30%)
+The Transformer uses Multi-Head Scaled Dot-Product Attention, projecting queries and keys across eight parallel heads.
+
+[RESULT] (20%)
+This architecture set a record 41.8 BLEU score on English-to-French translation with vastly faster training.
+
+[LIMITATION] (15%)
+However, standard self-attention incurs quadratic computational complexity relative to sequence length.

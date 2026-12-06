@@ -1,0 +1,12 @@
+{
+  "title": "LORA: LOW-RANK ADAPTATION OF LARGE LANGUAGE MODELS",
+  "main_question": "How can large pre-trained language models be efficiently adapted to specific downstream tasks without retraining all model parameters or introducing inference latency?",
+  "motivation": "As language models grow larger, full fine-tuning becomes increasingly infeasible due to high computational cost and the prohibitively expensive storage requirements of deploying independent fine-tuned instances for every task.",
+  "existing_limitation": "Full fine-tuning requires retraining all model parameters and storing massive model copies for each task; alternative adaptation techniques like adapters introduce latency during inference or fail to match full fine-tuning performance.",
+  "proposed_method": "Low-Rank Adaptation (LoRA), which freezes pre-trained model weights and injects trainable rank decomposition matrices into layers of the Transformer architecture.",
+  "core_mechanism": "LoRA parameterizes the weight updates during adaptation by factorizing the weight change matrix into low-rank decomposition matrices (e.g., A and B), significantly reducing trainable parameters while leaving original model weights frozen.",
+  "key_contribution": "Provides a parameter-efficient adaptation framework that drastically reduces trainable parameters and GPU memory overhead, achieves on-par or superior performance compared to full fine-tuning across several architectures (RoBERTa, DeBERTa, GPT-2, GPT-3), and incurs zero additional inference latency.",
+  "main_result": "On GPT-3 175B, LoRA reduces trainable parameters by 10,000 times and GPU memory requirement by 3 times compared to Adam fine-tuning, while matching or exceeding full fine-tuning quality across standard benchmarks.",
+  "limitations": "If the downstream task is in a completely different language than the pre-training text, LoRA with a small rank r may be outperformed by full retraining across all model parameters.",
+  "domain_category": "transformer_attention"
+}

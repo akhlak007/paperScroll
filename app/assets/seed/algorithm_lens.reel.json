@@ -1,0 +1,26 @@
+{
+  "schema_version":1,"paper_id":"synthetic-algorithm-lens","title":"From Pixels to a Decision","subtitle":"A 30-second synthetic visual story combining vision, matrices, algorithms, and data flow.","duration_ms":30000,"language":"en","fixture_label":"Synthetic demo 5 of 5","claims":[],
+  "scenes":[
+    {"id":"hook","start_ms":0,"end_ms":5000,"transition":"zoom","narration":"A raw image is only a grid of values until a pipeline gives those values structure.","claim_ids":[],"objects":[
+      {"id":"vision","type":"component","x":0.5,"y":0.5,"width":0.86,"height":0.52,"component":"visionPipeline","params":{"stages":["Pixels","Regions","Features"]}},
+      {"id":"hookText","type":"text","x":0.5,"y":0.15,"text":"PIXELS TO FEATURES","font_size":0.05,"max_width":0.85,"color":"#FFFFFF"}
+    ],"tracks":[{"target":"vision","property":"draw_progress","easing":"easeInOut","keys":[{"t_ms":0,"value":0},{"t_ms":5000,"value":1}]}]},
+    {"id":"transform","start_ms":5000,"end_ms":10000,"transition":"slideUp","narration":"A matrix transformation rotates and rescales the feature space without changing the renderer.","claim_ids":[],"objects":[
+      {"id":"matrix","type":"component","x":0.5,"y":0.5,"width":0.72,"height":0.58,"component":"matrixTransform","params":{"rotation_degrees":68,"scale":1.05,"labels":["Input basis","Projected basis"]}},
+      {"id":"matrixSymbol","type":"symbol","x":0.5,"y":0.16,"symbol":"y = Ax","font_size":0.06,"color":"#61E4D2"}
+    ],"tracks":[{"target":"matrix","property":"draw_progress","easing":"easeInOut","keys":[{"t_ms":5000,"value":0},{"t_ms":10000,"value":1}]},{"target":"matrix","property":"rotation","easing":"easeInOut","keys":[{"t_ms":5000,"value":-8},{"t_ms":10000,"value":8}]}]},
+    {"id":"algorithm","start_ms":10000,"end_ms":16000,"transition":"fade","narration":"The algorithm scores candidates, selects one path, and emits a bounded decision.","claim_ids":[],"objects":[
+      {"id":"steps","type":"component","x":0.5,"y":0.5,"width":0.72,"height":0.66,"component":"algorithmSteps","params":{"labels":["EXTRACT","SCORE","COMPARE","SELECT"]}}
+    ],"tracks":[{"target":"steps","property":"draw_progress","easing":"linear","keys":[{"t_ms":10000,"value":0},{"t_ms":16000,"value":1}]}]},
+    {"id":"systems","start_ms":16000,"end_ms":23000,"transition":"zoom","narration":"The decision travels across connected systems as a traceable stream of data.","claim_ids":[],"objects":[
+      {"id":"network","type":"component","x":0.5,"y":0.48,"width":0.74,"height":0.62,"component":"dataFlow","params":{"nodes":["Input","Parse","Score","Compare","Select","Explain","Output"]}},
+      {"id":"packets","type":"particleFlow","points":[[0.12,0.78],[0.35,0.64],[0.58,0.72],[0.86,0.54]],"particle_count":8,"color":"#F2B45F","stroke_width":0.005}
+    ],"tracks":[{"target":"network","property":"draw_progress","easing":"linear","keys":[{"t_ms":16000,"value":0},{"t_ms":23000,"value":1}]},{"target":"packets","property":"draw_progress","easing":"linear","keys":[{"t_ms":16000,"value":0},{"t_ms":23000,"value":1}]}]},
+    {"id":"limits","start_ms":23000,"end_ms":30000,"transition":"fade","narration":"A visual explanation shows the mechanism, but real claims still require evidence and explicit limitations.","claim_ids":[],"objects":[
+      {"id":"limitGroup","type":"group","x":0.5,"y":0.48,"width":0.82,"height":0.42,"color":"#61E4D2","fill":true,"clip":true,"corner_radius":0.04},
+      {"id":"limitTitle","type":"text","parent_id":"limitGroup","x":0.5,"y":0.32,"text":"MECHANISM ≠ EVIDENCE","font_size":0.052,"max_width":0.9,"color":"#61E4D2"},
+      {"id":"limitBody","type":"text","parent_id":"limitGroup","x":0.5,"y":0.64,"text":"Verify source claims, values, and limitations.","font_size":0.034,"max_width":0.84,"color":"#D8E6EA"}
+    ],"tracks":[{"target":"limitGroup","property":"scale","easing":"easeOut","keys":[{"t_ms":23000,"value":0.72},{"t_ms":26000,"value":1.05},{"t_ms":30000,"value":1}]}]}
+  ],
+  "captions":[{"start_ms":0,"end_ms":5000,"text":"Hook: raw pixels need structure."},{"start_ms":5000,"end_ms":10000,"text":"Mechanism: a matrix transforms the feature space."},{"start_ms":10000,"end_ms":16000,"text":"Algorithm: score, compare, and select."},{"start_ms":16000,"end_ms":23000,"text":"Data moves through connected systems."},{"start_ms":23000,"end_ms":30000,"text":"Takeaway: mechanism visuals never replace verified evidence."}]
+}

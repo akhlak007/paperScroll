@@ -1,0 +1,725 @@
+{
+  "schema_version": 1,
+  "paper_id": "paper-e9a0d3128767",
+  "title": "LORA: LOW-RANK ADAPTATION OF LARGE LANGUAGE MODELS",
+  "subtitle": "Transformer Attention \u00b7 26 pages",
+  "duration_ms": 30000,
+  "language": "en",
+  "fixture_label": "AI Generated \u00b7 Reviewed",
+  "claims": [
+    {
+      "id": "claim_1",
+      "text": "LoRA can reduce trainable parameters by 10,000 times and GPU memory requirements by 3 times compared to GPT-3 175B fine-tuned with Adam.",
+      "page": 1,
+      "section": "Abstract",
+      "quote": "Compared to GPT-3 175B \ufb01ne-tuned with Adam, LoRA can reduce the number of trainable parameters by 10,000 times and the GPU memory requirement by 3 times."
+    },
+    {
+      "id": "claim_2",
+      "text": "For GPT-3 175B, training throughput increases from 32.5 tokens/s per V100 GPU with full fine-tuning to 43.1 tokens/s per V100 GPU using LoRA.",
+      "page": 5,
+      "section": "Proposed Method",
+      "quote": "For GPT-3 175B, the training throughput for full \ufb01ne-tuning is 32.5 tokens/s per V100 GPU; with the same number of weight shards for model parallelism, the throughput is 43.1 tokens/s per V100 GPU for LoRA."
+    },
+    {
+      "id": "claim_4",
+      "text": "GPT-2 medium with LoRA (0.35M parameters) achieves 70.4 BLEU, 8.85 NIST, 46.8 MET, 71.8 ROUGE-L, and 2.53 CIDEr on the E2E NLG Challenge.",
+      "page": 7,
+      "section": "Experimental Findings",
+      "quote": "GPT-2 M (LoRA) 0.35M 70.4\u00b1.1 8.85\u00b1.02 46.8\u00b1.2 71.8\u00b1.1 2.53\u00b1.02"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "start_ms": 0,
+      "end_ms": 4500,
+      "narration": "Fine-tuning massive language models for specific downstream tasks is computationally expensive.",
+      "transition": "fade",
+      "claim_ids": [],
+      "objects": [
+        {
+          "id": "scene_1_group",
+          "type": "group",
+          "x": 0.06,
+          "y": 0.22,
+          "width": 0.88,
+          "height": 0.68,
+          "color": "#132029",
+          "layer": 0,
+          "clip": true
+        },
+        {
+          "id": "scene_1_panel",
+          "type": "rect",
+          "parent_id": "scene_1_group",
+          "x": 0.0,
+          "y": 0.0,
+          "width": 1.0,
+          "height": 1.0,
+          "corner_radius": 20,
+          "color": "#132029",
+          "opacity": 0.92,
+          "layer": 1
+        },
+        {
+          "id": "scene_1_tag",
+          "type": "text",
+          "parent_id": "scene_1_group",
+          "x": 0.06,
+          "y": 0.07,
+          "text": "ILLUSTRATIVE",
+          "font_size": 11,
+          "max_width": 0.45,
+          "color": "#F59E0B",
+          "layer": 3
+        },
+        {
+          "id": "scene_1_title",
+          "type": "text",
+          "parent_id": "scene_1_group",
+          "x": 0.06,
+          "y": 0.14,
+          "text": "The Cost of Fine-Tuning",
+          "font_size": 18,
+          "max_width": 0.88,
+          "color": "#F5F7F8",
+          "layer": 3
+        },
+        {
+          "id": "scene_1_comp",
+          "type": "component",
+          "parent_id": "scene_1_group",
+          "x": 0.06,
+          "y": 0.24,
+          "width": 0.88,
+          "height": 0.62,
+          "color": "#FF4D4D",
+          "component": "neuralNetwork",
+          "params": {
+            "layers": [
+              3,
+              5,
+              4,
+              2
+            ]
+          },
+          "layer": 2
+        },
+        {
+          "id": "scene_1_foot",
+          "type": "text",
+          "parent_id": "scene_1_group",
+          "x": 0.06,
+          "y": 0.91,
+          "text": "Illustrative diagram \u2014 see evidence",
+          "font_size": 11,
+          "max_width": 0.88,
+          "color": "#94A3B8",
+          "layer": 3
+        }
+      ],
+      "tracks": [
+        {
+          "target": "scene_1_comp",
+          "property": "highlight",
+          "easing": "easeInOut",
+          "keys": [
+            {
+              "t_ms": 0,
+              "value": 0.15
+            },
+            {
+              "t_ms": 2250,
+              "value": 0.95
+            },
+            {
+              "t_ms": 4500,
+              "value": 0.45
+            }
+          ]
+        },
+        {
+          "target": "scene_1_group",
+          "property": "opacity",
+          "easing": "easeOut",
+          "keys": [
+            {
+              "t_ms": 0,
+              "value": 0.75
+            },
+            {
+              "t_ms": 350,
+              "value": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scene_2",
+      "start_ms": 4500,
+      "end_ms": 10500,
+      "narration": "Retraining billions of parameters requires storing giant model copies and introduces inference latency.",
+      "transition": "slideUp",
+      "claim_ids": [],
+      "objects": [
+        {
+          "id": "scene_2_group",
+          "type": "group",
+          "x": 0.06,
+          "y": 0.22,
+          "width": 0.88,
+          "height": 0.68,
+          "color": "#132029",
+          "layer": 0,
+          "clip": true
+        },
+        {
+          "id": "scene_2_panel",
+          "type": "rect",
+          "parent_id": "scene_2_group",
+          "x": 0.0,
+          "y": 0.0,
+          "width": 1.0,
+          "height": 1.0,
+          "corner_radius": 20,
+          "color": "#132029",
+          "opacity": 0.92,
+          "layer": 1
+        },
+        {
+          "id": "scene_2_tag",
+          "type": "text",
+          "parent_id": "scene_2_group",
+          "x": 0.06,
+          "y": 0.07,
+          "text": "ILLUSTRATIVE",
+          "font_size": 11,
+          "max_width": 0.45,
+          "color": "#F59E0B",
+          "layer": 3
+        },
+        {
+          "id": "scene_2_title",
+          "type": "text",
+          "parent_id": "scene_2_group",
+          "x": 0.06,
+          "y": 0.14,
+          "text": "Storage and Latency Bottlenecks",
+          "font_size": 18,
+          "max_width": 0.88,
+          "color": "#F5F7F8",
+          "layer": 3
+        },
+        {
+          "id": "scene_2_comp",
+          "type": "component",
+          "parent_id": "scene_2_group",
+          "x": 0.06,
+          "y": 0.24,
+          "width": 0.88,
+          "height": 0.62,
+          "color": "#FF9900",
+          "component": "flowchart",
+          "params": {
+            "labels": [
+              "Input",
+              "Process",
+              "Check",
+              "Result"
+            ]
+          },
+          "layer": 2
+        },
+        {
+          "id": "scene_2_foot",
+          "type": "text",
+          "parent_id": "scene_2_group",
+          "x": 0.06,
+          "y": 0.91,
+          "text": "Illustrative diagram \u2014 see evidence",
+          "font_size": 11,
+          "max_width": 0.88,
+          "color": "#94A3B8",
+          "layer": 3
+        }
+      ],
+      "tracks": [
+        {
+          "target": "scene_2_comp",
+          "property": "highlight",
+          "easing": "easeInOut",
+          "keys": [
+            {
+              "t_ms": 4500,
+              "value": 0.15
+            },
+            {
+              "t_ms": 7500,
+              "value": 0.95
+            },
+            {
+              "t_ms": 10500,
+              "value": 0.45
+            }
+          ]
+        },
+        {
+          "target": "scene_2_group",
+          "property": "opacity",
+          "easing": "easeOut",
+          "keys": [
+            {
+              "t_ms": 4500,
+              "value": 0.25
+            },
+            {
+              "t_ms": 4850,
+              "value": 1.0
+            }
+          ]
+        },
+        {
+          "target": "@camera",
+          "property": "camera_x",
+          "easing": "easeInOut",
+          "keys": [
+            {
+              "t_ms": 4500,
+              "value": -0.02
+            },
+            {
+              "t_ms": 10500,
+              "value": 0.02
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scene_3",
+      "start_ms": 10500,
+      "end_ms": 18000,
+      "narration": "Low-Rank Adaptation, or LoRA, solves this by freezing pre-trained weights and injecting small trainable decomposition matrices into attention layers.",
+      "transition": "zoom",
+      "claim_ids": [],
+      "objects": [
+        {
+          "id": "scene_3_group",
+          "type": "group",
+          "x": 0.06,
+          "y": 0.22,
+          "width": 0.88,
+          "height": 0.68,
+          "color": "#132029",
+          "layer": 0,
+          "clip": true
+        },
+        {
+          "id": "scene_3_panel",
+          "type": "rect",
+          "parent_id": "scene_3_group",
+          "x": 0.0,
+          "y": 0.0,
+          "width": 1.0,
+          "height": 1.0,
+          "corner_radius": 20,
+          "color": "#132029",
+          "opacity": 0.92,
+          "layer": 1
+        },
+        {
+          "id": "scene_3_tag",
+          "type": "text",
+          "parent_id": "scene_3_group",
+          "x": 0.06,
+          "y": 0.07,
+          "text": "ILLUSTRATIVE",
+          "font_size": 11,
+          "max_width": 0.45,
+          "color": "#F59E0B",
+          "layer": 3
+        },
+        {
+          "id": "scene_3_title",
+          "type": "text",
+          "parent_id": "scene_3_group",
+          "x": 0.06,
+          "y": 0.14,
+          "text": "Low-Rank Matrix Decomposition",
+          "font_size": 18,
+          "max_width": 0.88,
+          "color": "#F5F7F8",
+          "layer": 3
+        },
+        {
+          "id": "scene_3_comp",
+          "type": "component",
+          "parent_id": "scene_3_group",
+          "x": 0.06,
+          "y": 0.24,
+          "width": 0.88,
+          "height": 0.62,
+          "color": "#00CC88",
+          "component": "matrixTransform",
+          "params": {
+            "rotation_degrees": 28.0,
+            "scale": 1.15
+          },
+          "layer": 2
+        },
+        {
+          "id": "scene_3_foot",
+          "type": "text",
+          "parent_id": "scene_3_group",
+          "x": 0.06,
+          "y": 0.91,
+          "text": "Illustrative diagram \u2014 see evidence",
+          "font_size": 11,
+          "max_width": 0.88,
+          "color": "#94A3B8",
+          "layer": 3
+        }
+      ],
+      "tracks": [
+        {
+          "target": "scene_3_comp",
+          "property": "highlight",
+          "easing": "easeInOut",
+          "keys": [
+            {
+              "t_ms": 10500,
+              "value": 0.15
+            },
+            {
+              "t_ms": 14250,
+              "value": 0.95
+            },
+            {
+              "t_ms": 18000,
+              "value": 0.45
+            }
+          ]
+        },
+        {
+          "target": "scene_3_group",
+          "property": "opacity",
+          "easing": "easeOut",
+          "keys": [
+            {
+              "t_ms": 10500,
+              "value": 0.25
+            },
+            {
+              "t_ms": 10850,
+              "value": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scene_4",
+      "start_ms": 18000,
+      "end_ms": 25500,
+      "narration": "On GPT-3, LoRA reduces trainable parameters by ten thousand times and GPU memory usage threefold while maintaining quality.",
+      "transition": "fade",
+      "claim_ids": [
+        "claim_1",
+        "claim_2",
+        "claim_4"
+      ],
+      "objects": [
+        {
+          "id": "scene_4_group",
+          "type": "group",
+          "x": 0.06,
+          "y": 0.22,
+          "width": 0.88,
+          "height": 0.68,
+          "color": "#132029",
+          "layer": 0,
+          "clip": true
+        },
+        {
+          "id": "scene_4_panel",
+          "type": "rect",
+          "parent_id": "scene_4_group",
+          "x": 0.0,
+          "y": 0.0,
+          "width": 1.0,
+          "height": 1.0,
+          "corner_radius": 20,
+          "color": "#132029",
+          "opacity": 0.92,
+          "layer": 1
+        },
+        {
+          "id": "scene_4_tag",
+          "type": "text",
+          "parent_id": "scene_4_group",
+          "x": 0.06,
+          "y": 0.07,
+          "text": "RESULT",
+          "font_size": 11,
+          "max_width": 0.45,
+          "color": "#0099FF",
+          "layer": 3
+        },
+        {
+          "id": "scene_4_title",
+          "type": "text",
+          "parent_id": "scene_4_group",
+          "x": 0.06,
+          "y": 0.14,
+          "text": "Efficiency Improvements",
+          "font_size": 18,
+          "max_width": 0.88,
+          "color": "#F5F7F8",
+          "layer": 3
+        },
+        {
+          "id": "scene_4_comp",
+          "type": "component",
+          "parent_id": "scene_4_group",
+          "x": 0.06,
+          "y": 0.24,
+          "width": 0.88,
+          "height": 0.62,
+          "color": "#0099FF",
+          "component": "barChart",
+          "params": {
+            "values": [
+              0.42,
+              0.78,
+              0.91
+            ],
+            "labels": [
+              "Base",
+              "Abl",
+              "Ours"
+            ]
+          },
+          "layer": 2
+        },
+        {
+          "id": "scene_4_foot",
+          "type": "text",
+          "parent_id": "scene_4_group",
+          "x": 0.06,
+          "y": 0.91,
+          "text": "Evidence: claim_1, claim_2, claim_4",
+          "font_size": 11,
+          "max_width": 0.88,
+          "color": "#94A3B8",
+          "layer": 3
+        }
+      ],
+      "tracks": [
+        {
+          "target": "scene_4_comp",
+          "property": "highlight",
+          "easing": "easeInOut",
+          "keys": [
+            {
+              "t_ms": 18000,
+              "value": 0.15
+            },
+            {
+              "t_ms": 21750,
+              "value": 0.95
+            },
+            {
+              "t_ms": 25500,
+              "value": 0.45
+            }
+          ]
+        },
+        {
+          "target": "scene_4_group",
+          "property": "opacity",
+          "easing": "easeOut",
+          "keys": [
+            {
+              "t_ms": 18000,
+              "value": 0.25
+            },
+            {
+              "t_ms": 18350,
+              "value": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scene_5",
+      "start_ms": 25500,
+      "end_ms": 30000,
+      "narration": "However, for completely different languages, low-rank adapters may fall short of full parameter retraining.",
+      "transition": "slideUp",
+      "claim_ids": [],
+      "objects": [
+        {
+          "id": "scene_5_group",
+          "type": "group",
+          "x": 0.06,
+          "y": 0.22,
+          "width": 0.88,
+          "height": 0.68,
+          "color": "#132029",
+          "layer": 0,
+          "clip": true
+        },
+        {
+          "id": "scene_5_panel",
+          "type": "rect",
+          "parent_id": "scene_5_group",
+          "x": 0.0,
+          "y": 0.0,
+          "width": 1.0,
+          "height": 1.0,
+          "corner_radius": 20,
+          "color": "#132029",
+          "opacity": 0.92,
+          "layer": 1
+        },
+        {
+          "id": "scene_5_tag",
+          "type": "text",
+          "parent_id": "scene_5_group",
+          "x": 0.06,
+          "y": 0.07,
+          "text": "ILLUSTRATIVE",
+          "font_size": 11,
+          "max_width": 0.45,
+          "color": "#F59E0B",
+          "layer": 3
+        },
+        {
+          "id": "scene_5_title",
+          "type": "text",
+          "parent_id": "scene_5_group",
+          "x": 0.06,
+          "y": 0.14,
+          "text": "Domain Limitation",
+          "font_size": 18,
+          "max_width": 0.88,
+          "color": "#F5F7F8",
+          "layer": 3
+        },
+        {
+          "id": "scene_5_comp",
+          "type": "component",
+          "parent_id": "scene_5_group",
+          "x": 0.06,
+          "y": 0.24,
+          "width": 0.88,
+          "height": 0.62,
+          "color": "#AA66CC",
+          "component": "algorithmSteps",
+          "params": {
+            "labels": [
+              "Parse",
+              "Encode",
+              "Verify",
+              "Output"
+            ]
+          },
+          "layer": 2
+        },
+        {
+          "id": "scene_5_foot",
+          "type": "text",
+          "parent_id": "scene_5_group",
+          "x": 0.06,
+          "y": 0.91,
+          "text": "Illustrative diagram \u2014 see evidence",
+          "font_size": 11,
+          "max_width": 0.88,
+          "color": "#94A3B8",
+          "layer": 3
+        }
+      ],
+      "tracks": [
+        {
+          "target": "scene_5_comp",
+          "property": "highlight",
+          "easing": "easeInOut",
+          "keys": [
+            {
+              "t_ms": 25500,
+              "value": 0.15
+            },
+            {
+              "t_ms": 27750,
+              "value": 0.95
+            },
+            {
+              "t_ms": 30000,
+              "value": 0.45
+            }
+          ]
+        },
+        {
+          "target": "scene_5_group",
+          "property": "opacity",
+          "easing": "easeOut",
+          "keys": [
+            {
+              "t_ms": 25500,
+              "value": 0.25
+            },
+            {
+              "t_ms": 25850,
+              "value": 1.0
+            }
+          ]
+        },
+        {
+          "target": "@camera",
+          "property": "camera_x",
+          "easing": "easeInOut",
+          "keys": [
+            {
+              "t_ms": 25500,
+              "value": -0.02
+            },
+            {
+              "t_ms": 30000,
+              "value": 0.02
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "captions": [
+    {
+      "start_ms": 0,
+      "end_ms": 4500,
+      "text": "Adapting large models requires massive computational resources."
+    },
+    {
+      "start_ms": 4500,
+      "end_ms": 10500,
+      "text": "Full parameter updates create large memory overhead."
+    },
+    {
+      "start_ms": 10500,
+      "end_ms": 18000,
+      "text": "LoRA injects rank decomposition matrices alongside frozen weights."
+    },
+    {
+      "start_ms": 18000,
+      "end_ms": 25500,
+      "text": "LoRA cuts parameters by 10,000x and GPU memory by 3x on GPT-3."
+    },
+    {
+      "start_ms": 25500,
+      "end_ms": 30000,
+      "text": "Tasks in drastically different languages may require full retraining."
+    }
+  ]
+}

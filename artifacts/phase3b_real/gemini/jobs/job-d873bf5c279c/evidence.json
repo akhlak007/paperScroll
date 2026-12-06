@@ -1,0 +1,45 @@
+{
+  "claims": [
+    {
+      "id": "claim_1",
+      "text": "The Transformer network architecture relies solely on attention mechanisms, dispensing with recurrence and convolutions entirely.",
+      "page": 1,
+      "section": "Abstract",
+      "quote": "We propose a new simple network architecture, the Transformer, based solely on attention mechanisms, dispensing with recurrence and convolutions entirely.",
+      "status": "verified",
+      "confidence": 1.0,
+      "verification_note": "Exact quote matched on page 1."
+    },
+    {
+      "id": "claim_2",
+      "text": "The equation for Scaled Dot-Product Attention scales the query and key matrix multiplication by 1/sqrt(dk) before applying softmax.",
+      "page": 4,
+      "section": "3.2.1 Scaled Dot-Product Attention",
+      "quote": "Attention(Q, K, V) = softmax(QKT\n√dk\n)V",
+      "status": "rejected",
+      "confidence": 0.0,
+      "verification_note": "Claim numbers are absent from its cited quote: ['1']."
+    },
+    {
+      "id": "claim_3",
+      "text": "Multi-head attention uses 8 parallel attention layers with key, value, and query dimensions set to 64.",
+      "page": 5,
+      "section": "3.2.2 Multi-Head Attention",
+      "quote": "In this work we employ h = 8 parallel attention layers, or heads. For each of these we use dk = dv = dmodel/h = 64.",
+      "status": "rejected",
+      "confidence": 0.0,
+      "verification_note": "Claim meaning has weak lexical support in its quote (23%)."
+    },
+    {
+      "id": "claim_4",
+      "text": "A 4-layer transformer was trained on the Wall Street Journal portion of the Penn Treebank containing approximately 40K training sentences for English constituency parsing.",
+      "page": 9,
+      "section": "6.3 English Constituency Parsing",
+      "quote": "We trained a 4-layer transformer with dmodel = 1024on the Wall Street Journal (WSJ) portion of the Penn Treebank [25], about 40K training sentences.",
+      "status": "verified",
+      "confidence": 0.98,
+      "verification_note": "Exact quote matched on page 9."
+    }
+  ],
+  "rejected_count": 2
+}

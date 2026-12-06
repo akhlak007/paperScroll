@@ -1,0 +1,14 @@
+[HOOK] (15%)
+Fine-tuning massive language models for specific downstream tasks is computationally expensive.
+
+[PROBLEM] (20%)
+Retraining billions of parameters requires storing giant model copies and introduces inference latency.
+
+[SOLUTION] (25%)
+Low-Rank Adaptation, or LoRA, solves this by freezing pre-trained weights and injecting small trainable decomposition matrices into attention layers.
+
+[RESULT] (25%)
+On GPT-3, LoRA reduces trainable parameters by ten thousand times and GPU memory usage threefold while maintaining quality.
+
+[LIMITATION] (15%)
+However, for completely different languages, low-rank adapters may fall short of full parameter retraining.

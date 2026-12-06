@@ -1,0 +1,55 @@
+{
+  "claims": [
+    {
+      "id": "claim_1",
+      "text": "The Transformer network architecture is based solely on attention mechanisms, dispensing with recurrence and convolutions entirely.",
+      "page": 1,
+      "section": "Abstract",
+      "quote": "We propose a new simple network architecture, the Transformer, based solely on attention mechanisms, dispensing with recurrence and convolutions entirely.",
+      "status": "verified",
+      "confidence": 0.99,
+      "verification_note": "Exact quote matched on page 1."
+    },
+    {
+      "id": "claim_2",
+      "text": "Scaled dot-product attention computes the attention weights by scaling the dot products of the query with all keys by 1 over the square root of dk before applying softmax.",
+      "page": 4,
+      "section": "3.2.1 Scaled Dot-Product Attention",
+      "quote": "We compute the dot products of the query with all keys, divide each by √dk, and apply a softmax function to obtain the weights on the values.",
+      "status": "rejected",
+      "confidence": 0.0,
+      "verification_note": "Claim numbers are absent from its cited quote: ['1']."
+    },
+    {
+      "id": "claim_3",
+      "text": "The model uses 8 parallel attention layers (heads) where each head has key and value dimensions equal to dmodel divided by h, which is 64.",
+      "page": 5,
+      "section": "3.2.2 Multi-Head Attention",
+      "quote": "In this work we employ h = 8 parallel attention layers, or heads. For each of these we use dk = dv = dmodel/h = 64.",
+      "status": "rejected",
+      "confidence": 0.0,
+      "verification_note": "Claim meaning has weak lexical support in its quote (32%)."
+    },
+    {
+      "id": "claim_4",
+      "text": "In the Transformer, the number of operations required to relate signals from two arbitrary positions is reduced to a constant number of operations.",
+      "page": 2,
+      "section": "Introduction / Background",
+      "quote": "In the Transformer this is reduced to a constant number of operations, albeit at the cost of reduced effective resolution due to averaging attention-weighted positions",
+      "status": "verified",
+      "confidence": 0.97,
+      "verification_note": "Exact quote matched on page 2."
+    },
+    {
+      "id": "claim_5",
+      "text": "A 4-layer transformer was trained on the Wall Street Journal portion of the Penn Treebank containing approximately 40K training sentences for constituency parsing.",
+      "page": 9,
+      "section": "6.3 English Constituency Parsing",
+      "quote": "We trained a 4-layer transformer with dmodel = 1024on the Wall Street Journal (WSJ) portion of the Penn Treebank [25], about 40K training sentences.",
+      "status": "verified",
+      "confidence": 0.96,
+      "verification_note": "Exact quote matched on page 9."
+    }
+  ],
+  "rejected_count": 2
+}

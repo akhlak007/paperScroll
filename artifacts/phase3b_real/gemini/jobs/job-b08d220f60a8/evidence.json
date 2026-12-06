@@ -1,0 +1,35 @@
+{
+  "claims": [
+    {
+      "id": "claim_1",
+      "text": "LoRA can reduce trainable parameters by 10,000 times and GPU memory requirements by 3 times compared to GPT-3 175B fine-tuned with Adam.",
+      "page": 1,
+      "section": "Abstract",
+      "quote": "Compared to GPT-3 175B ﬁne-tuned with Adam, LoRA can reduce the number of trainable parameters by 10,000 times and the GPU memory requirement by 3 times.",
+      "status": "verified",
+      "confidence": 0.99,
+      "verification_note": "Exact quote matched on page 1."
+    },
+    {
+      "id": "claim_2",
+      "text": "For GPT-3 175B, training throughput increases from 32.5 tokens/s per V100 GPU with full fine-tuning to 43.1 tokens/s per V100 GPU using LoRA.",
+      "page": 5,
+      "section": "Proposed Method",
+      "quote": "For GPT-3 175B, the training throughput for full ﬁne-tuning is 32.5 tokens/s per V100 GPU; with the same number of weight shards for model parallelism, the throughput is 43.1 tokens/s per V100 GPU for LoRA.",
+      "status": "verified",
+      "confidence": 0.98,
+      "verification_note": "Exact quote matched on page 5."
+    },
+    {
+      "id": "claim_4",
+      "text": "GPT-2 medium with LoRA (0.35M parameters) achieves 70.4 BLEU, 8.85 NIST, 46.8 MET, 71.8 ROUGE-L, and 2.53 CIDEr on the E2E NLG Challenge.",
+      "page": 7,
+      "section": "Experimental Findings",
+      "quote": "GPT-2 M (LoRA) 0.35M 70.4±.1 8.85±.02 46.8±.2 71.8±.1 2.53±.02",
+      "status": "verified",
+      "confidence": 0.97,
+      "verification_note": "Exact quote matched on page 7."
+    }
+  ],
+  "rejected_count": 1
+}

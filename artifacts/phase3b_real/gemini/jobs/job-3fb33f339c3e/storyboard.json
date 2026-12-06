@@ -1,0 +1,93 @@
+{
+  "paper_id": "paper-ca7f9fda10b9",
+  "title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness",
+  "subtitle": "Transformer Attention Mechanics",
+  "duration_ms": 30000,
+  "scenes": [
+    {
+      "id": "scene_1",
+      "purpose": "hook",
+      "title": "Attention Scaling Bottleneck",
+      "narration": "Standard Transformer attention slows down on long sequences due to slow GPU memory access.",
+      "caption": "Attention complexity scales quadratically with sequence length",
+      "component": "transformerAttention",
+      "component_params": {},
+      "accent_color": "#FF4D4D",
+      "transition": "fade",
+      "motion_focus": "highlight",
+      "claim_ids": [
+        "claim_4"
+      ],
+      "is_illustrative": false,
+      "duration_share": 0.15
+    },
+    {
+      "id": "scene_2",
+      "purpose": "problem",
+      "title": "HBM Access Bottleneck",
+      "narration": "Standard attention repeatedly writes and reads large N-by-N intermediate matrices to HBM memory.",
+      "caption": "Repeated reads and writes to slow GPU HBM",
+      "component": "dataFlow",
+      "component_params": {},
+      "accent_color": "#FF9900",
+      "transition": "fade",
+      "motion_focus": "highlight",
+      "claim_ids": [
+        "claim_3",
+        "claim_4"
+      ],
+      "is_illustrative": false,
+      "duration_share": 0.2
+    },
+    {
+      "id": "scene_3",
+      "purpose": "solution",
+      "title": "SRAM Tiling and Recomputation",
+      "narration": "FlashAttention uses tiling to perform attention inside fast SRAM and recomputes values during backward passes.",
+      "caption": "Block-wise computation inside fast on-chip SRAM",
+      "component": "matrixTransform",
+      "component_params": {},
+      "accent_color": "#00CC66",
+      "transition": "fade",
+      "motion_focus": "highlight",
+      "claim_ids": [
+        "claim_3"
+      ],
+      "is_illustrative": false,
+      "duration_share": 0.25
+    },
+    {
+      "id": "scene_4",
+      "purpose": "result",
+      "title": "Performance Speedup and Reach",
+      "narration": "This delivers up to a 7.6x speedup on attention and enables Transformers on Path-X with 61.4% accuracy.",
+      "caption": "7.6x faster attention and enhanced long-context performance",
+      "component": "barChart",
+      "component_params": {},
+      "accent_color": "#3399FF",
+      "transition": "fade",
+      "motion_focus": "highlight",
+      "claim_ids": [
+        "claim_2",
+        "claim_3"
+      ],
+      "is_illustrative": false,
+      "duration_share": 0.25
+    },
+    {
+      "id": "scene_5",
+      "purpose": "limitation",
+      "title": "Implementation Overhead",
+      "narration": "However, implementing these custom IO-aware operations requires writing low-level CUDA kernels.",
+      "caption": "Requires dedicated low-level CUDA implementations",
+      "component": "algorithmSteps",
+      "component_params": {},
+      "accent_color": "#999999",
+      "transition": "fade",
+      "motion_focus": "highlight",
+      "claim_ids": [],
+      "is_illustrative": false,
+      "duration_share": 0.15
+    }
+  ]
+}

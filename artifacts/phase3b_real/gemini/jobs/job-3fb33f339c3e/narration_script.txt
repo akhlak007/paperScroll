@@ -1,0 +1,14 @@
+[HOOK] (15%)
+Standard Transformer attention slows down on long sequences due to slow GPU memory access.
+
+[PROBLEM] (20%)
+Standard attention repeatedly writes and reads large N-by-N intermediate matrices to HBM memory.
+
+[SOLUTION] (25%)
+FlashAttention uses tiling to perform attention inside fast SRAM and recomputes values during backward passes.
+
+[RESULT] (25%)
+This delivers up to a 7.6x speedup on attention and enables Transformers on Path-X with 61.4% accuracy.
+
+[LIMITATION] (15%)
+However, implementing these custom IO-aware operations requires writing low-level CUDA kernels.

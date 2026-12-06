@@ -1,0 +1,8 @@
+{
+  "date_utc": "2026-11-28",
+  "global_requests_used": 13,
+  "per_client_requests": {
+    "local-default": 13
+  },
+  "cooldown_until_epoch": 0.0
+}

@@ -1,0 +1,48 @@
+{
+  "job_id": "job-f312000617b0",
+  "paper_id": "paper-bdfaa68d8984",
+  "title": "Attention Is All You Need",
+  "duration_s": 30,
+  "provider_name": "gemini",
+  "model_name": "gemini-3.5-flash",
+  "status": "completed",
+  "review_status": "ai_generated_reviewed",
+  "page_count": 15,
+  "supported_claims_count": 5,
+  "rejected_claims_count": 0,
+  "stage_timings": [
+    {
+      "stage": "extracting",
+      "duration_ms": 15
+    },
+    {
+      "stage": "analyzing",
+      "duration_ms": 10656
+    },
+    {
+      "stage": "verifying_evidence",
+      "duration_ms": 157
+    },
+    {
+      "stage": "composing_storyboard",
+      "duration_ms": 10843
+    },
+    {
+      "stage": "compiling_animation",
+      "duration_ms": 1172
+    },
+    {
+      "stage": "validating",
+      "duration_ms": 16
+    }
+  ],
+  "total_duration_ms": 22875,
+  "peak_memory_mb": 2.801,
+  "ai_requests": 2,
+  "input_tokens": 4774,
+  "output_tokens": 2135,
+  "cache_hit": false,
+  "warnings": [],
+  "error_code": null,
+  "error": null
+}

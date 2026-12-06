@@ -1,0 +1,171 @@
+{
+  "model": "gemini-3.5-flash",
+  "results": [
+    {
+      "paper": "attention",
+      "filename": "attention_is_all_you_need_1706.03762.pdf",
+      "paper_id": "paper-bdfaa68d8984",
+      "job_id": "job-d040b17110a0",
+      "page_count": 15,
+      "extracted_chars": 39553,
+      "stage": "completed",
+      "review_status": "ai_generated_reviewed",
+      "error_code": null,
+      "error": null,
+      "cache_hit": true,
+      "ai_requests": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "total_duration_ms": 22875,
+      "stage_timings": [
+        {
+          "stage": "extracting",
+          "duration_ms": 15
+        },
+        {
+          "stage": "analyzing",
+          "duration_ms": 10656
+        },
+        {
+          "stage": "verifying_evidence",
+          "duration_ms": 157
+        },
+        {
+          "stage": "composing_storyboard",
+          "duration_ms": 10843
+        },
+        {
+          "stage": "compiling_animation",
+          "duration_ms": 1172
+        },
+        {
+          "stage": "validating",
+          "duration_ms": 16
+        }
+      ],
+      "supported_claims_count": 5,
+      "rejected_claims_count": 0,
+      "artifacts_available": [
+        "research_analysis.json",
+        "evidence.json",
+        "narration_script.txt",
+        "storyboard.json",
+        "reel.json",
+        "generation_report.json"
+      ]
+    },
+    {
+      "paper": "lora",
+      "filename": "lora_2106.09685.pdf",
+      "paper_id": "paper-e9a0d3128767",
+      "job_id": "job-a24a6583b1ae",
+      "page_count": 26,
+      "extracted_chars": 82355,
+      "stage": "completed",
+      "review_status": "ai_generated_reviewed",
+      "error_code": null,
+      "error": null,
+      "cache_hit": true,
+      "ai_requests": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "total_duration_ms": 17141,
+      "stage_timings": [
+        {
+          "stage": "extracting",
+          "duration_ms": 0
+        },
+        {
+          "stage": "analyzing",
+          "duration_ms": 9531
+        },
+        {
+          "stage": "verifying_evidence",
+          "duration_ms": 219
+        },
+        {
+          "stage": "composing_storyboard",
+          "duration_ms": 6797
+        },
+        {
+          "stage": "compiling_animation",
+          "duration_ms": 547
+        },
+        {
+          "stage": "validating",
+          "duration_ms": 47
+        }
+      ],
+      "supported_claims_count": 3,
+      "rejected_claims_count": 1,
+      "artifacts_available": [
+        "research_analysis.json",
+        "evidence.json",
+        "narration_script.txt",
+        "storyboard.json",
+        "reel.json",
+        "generation_report.json"
+      ]
+    },
+    {
+      "paper": "flashattention",
+      "filename": "flashattention_2205.14135.pdf",
+      "paper_id": "paper-ca7f9fda10b9",
+      "job_id": "job-3fb33f339c3e",
+      "page_count": 34,
+      "extracted_chars": 107809,
+      "stage": "completed",
+      "review_status": "ai_generated_reviewed",
+      "error_code": null,
+      "error": null,
+      "cache_hit": false,
+      "ai_requests": 2,
+      "input_tokens": 5035,
+      "output_tokens": 2428,
+      "total_duration_ms": 14984,
+      "stage_timings": [
+        {
+          "stage": "extracting",
+          "duration_ms": 0
+        },
+        {
+          "stage": "analyzing",
+          "duration_ms": 7609
+        },
+        {
+          "stage": "verifying_evidence",
+          "duration_ms": 328
+        },
+        {
+          "stage": "composing_storyboard",
+          "duration_ms": 6360
+        },
+        {
+          "stage": "compiling_animation",
+          "duration_ms": 609
+        },
+        {
+          "stage": "validating",
+          "duration_ms": 63
+        }
+      ],
+      "supported_claims_count": 5,
+      "rejected_claims_count": 0,
+      "artifacts_available": [
+        "research_analysis.json",
+        "evidence.json",
+        "narration_script.txt",
+        "storyboard.json",
+        "reel.json",
+        "generation_report.json"
+      ]
+    }
+  ],
+  "cache_check": {
+    "paper": "attention",
+    "job_id": "job-af3de9763523",
+    "stage": "completed",
+    "cache_hit": true,
+    "ai_requests": 0
+  }
+}

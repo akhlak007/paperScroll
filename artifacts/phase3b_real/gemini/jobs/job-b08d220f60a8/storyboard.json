@@ -1,0 +1,87 @@
+{
+  "paper_id": "paper-e9a0d3128767",
+  "title": "LORA: LOW-RANK ADAPTATION OF LARGE LANGUAGE MODELS",
+  "subtitle": "Transformer Attention · 26 pages",
+  "duration_ms": 30000,
+  "scenes": [
+    {
+      "id": "scene_1",
+      "purpose": "hook",
+      "title": "The Cost of Fine-Tuning",
+      "narration": "Fine-tuning massive language models for specific downstream tasks is computationally expensive.",
+      "caption": "Adapting large models requires massive computational resources.",
+      "component": "neuralNetwork",
+      "component_params": {},
+      "accent_color": "#FF4D4D",
+      "transition": "fade",
+      "motion_focus": "highlight",
+      "claim_ids": [],
+      "is_illustrative": true,
+      "duration_share": 0.15
+    },
+    {
+      "id": "scene_2",
+      "purpose": "problem",
+      "title": "Storage and Latency Bottlenecks",
+      "narration": "Retraining billions of parameters requires storing giant model copies and introduces inference latency.",
+      "caption": "Full parameter updates create large memory overhead.",
+      "component": "flowchart",
+      "component_params": {},
+      "accent_color": "#FF9900",
+      "transition": "slideUp",
+      "motion_focus": "pan_right",
+      "claim_ids": [],
+      "is_illustrative": true,
+      "duration_share": 0.2
+    },
+    {
+      "id": "scene_3",
+      "purpose": "solution",
+      "title": "Low-Rank Matrix Decomposition",
+      "narration": "Low-Rank Adaptation, or LoRA, solves this by freezing pre-trained weights and injecting small trainable decomposition matrices into attention layers.",
+      "caption": "LoRA injects rank decomposition matrices alongside frozen weights.",
+      "component": "matrixTransform",
+      "component_params": {},
+      "accent_color": "#00CC88",
+      "transition": "zoom",
+      "motion_focus": "draw",
+      "claim_ids": [],
+      "is_illustrative": true,
+      "duration_share": 0.25
+    },
+    {
+      "id": "scene_4",
+      "purpose": "result",
+      "title": "Efficiency Improvements",
+      "narration": "On GPT-3, LoRA reduces trainable parameters by ten thousand times and GPU memory usage threefold while maintaining quality.",
+      "caption": "LoRA cuts parameters by 10,000x and GPU memory by 3x on GPT-3.",
+      "component": "barChart",
+      "component_params": {},
+      "accent_color": "#0099FF",
+      "transition": "fade",
+      "motion_focus": "highlight",
+      "claim_ids": [
+        "claim_1",
+        "claim_2",
+        "claim_4"
+      ],
+      "is_illustrative": false,
+      "duration_share": 0.25
+    },
+    {
+      "id": "scene_5",
+      "purpose": "limitation",
+      "title": "Domain Limitation",
+      "narration": "However, for completely different languages, low-rank adapters may fall short of full parameter retraining.",
+      "caption": "Tasks in drastically different languages may require full retraining.",
+      "component": "algorithmSteps",
+      "component_params": {},
+      "accent_color": "#AA66CC",
+      "transition": "slideUp",
+      "motion_focus": "pan_right",
+      "claim_ids": [],
+      "is_illustrative": true,
+      "duration_share": 0.15
+    }
+  ]
+}
